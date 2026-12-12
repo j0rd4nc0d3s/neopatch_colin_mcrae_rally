@@ -1,6 +1,6 @@
 # neopatches profile
-title = Modern Windows fix + 50 Hz physics (original 4:3 picture)
-order = 3
+title = Experimental: modern Windows fix + 50 Hz physics, original 4:3 picture (the game may run too fast)
+order = 2
 patches = compat, physics-50hz
 result = stock | 46577154bf8ab7a740b497212351ae44610c05b541e44a9acaa8d5a966d03f63
 result = modern | 3358759dc315da01af2eacf15206dc3d0f0e9516a62cc778c3df887faf57da1b

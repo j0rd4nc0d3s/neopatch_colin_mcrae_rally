@@ -1,6 +1,6 @@
 # Colin McRae Rally (1998) - modern PC patches
 
-**Make Colin McRae Rally (PC, 1998) run properly on a modern Windows PC: widescreen 1920x1080 and smoother 50 Hz driving, with one double-click.**
+**Make Colin McRae Rally (PC, 1998) run properly on a modern Windows PC: widescreen 1920x1080, with one double-click (50 Hz physics is available as an experimental option).**
 
 This tool changes the `Rally.exe` of **your own copy of the game**. It does nothing until you confirm, and it always keeps a backup of your original file.
 
@@ -40,22 +40,20 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 
 | Profile | What it does | Pick it if... |
 |---|---|---|
-| `full` (recommended) | Modern Windows fix + 1920x1080 widescreen + 50 Hz physics | you want the best experience |
-| `widescreen` | Modern Windows fix + 1920x1080 widescreen | you do not want to change how the cars feel |
-| `physics` | Modern Windows fix + 50 Hz physics (original 4:3 picture) | you only want smoother driving |
+| `full` (recommended) | Modern Windows fix + 1920x1080 widescreen (original 25 Hz physics) | you want the best experience without changing how the game paces itself |
+| `physics` (experimental) | Modern Windows fix + 50 Hz physics (original 4:3 picture) | you want to experiment with smoother driving and accept that **the game may run sped up** |
 | `compat` | Only the modern Windows fix | the game does not start and you want the smallest change |
 
 ### What each change does
 
 - **Modern Windows fix.** Lets the game start on Windows 7 and newer: it replaces the Windows version check and the direct VGA palette hardware access that modern Windows does not allow.
 - **1920x1080 widescreen.** Forces a 1920x1080 video mode, re-lays out the menus and the race display inside a 4:3 area anchored to the screen edges, and widens the field of view so the picture is not stretched.
-- **50 Hz physics.** In single player the game simulates 50 steps per second instead of 25, which feels much smoother. Split screen stays at 25 Hz.
+- **50 Hz physics (experimental, optional).** In single player the game simulates 50 steps per second instead of 25, which feels much smoother. Split screen stays at 25 Hz.
 
 ## Good to know
 
-- **Keep "Motion Smoothness" switched on** in the game's options. This is the setting the 50 Hz change was developed and tested with; other settings may pace the game differently.
-- In a race the game runs at 50 FPS (it follows the 50 Hz physics). Your monitor may report a different refresh rate, especially with variable refresh (G-Sync/FreeSync); that is normal.
-- **Replays and ghost data saved at 25 Hz** may not play back correctly with the `full` or `physics` profiles. Back up your saved games.
+- **The 50 Hz physics is experimental and not part of `full`.** With the `physics` profile the game may run **sped up** (everything moves too fast). If you try it: switch **Motion Smoothness off** in the game's options and cap the frame rate at **75 FPS** in dgVoodoo2 (`FPSLimit = 75`). Results vary from PC to PC; if the game runs too fast, go back to `full`.
+- **Replays and ghost data saved at 25 Hz** may not play back correctly with the `physics` profile. Back up your saved games.
 - Some on-screen elements may not sit perfectly in widescreen (for instance the analog dials of some cars, the countdown, or vertical split screen). Not every element has been checked.
 - Resolutions above 2048 pixels wide can fail with this game. If you want 4K, keep the game at 1080p and let your wrapper (for example dgVoodoo2) upscale it.
 
@@ -70,9 +68,9 @@ Besides the patches, this repository includes the **author's personal configurat
 
 > **Important: this is my personal configuration and it may not work correctly on your PC.** It is published only as a reference. The result depends on your hardware (graphics card and CPU), your monitor (resolution and refresh rate) and your controller. The files are published exactly as I use them, unedited, and are the same setup described in [Tested on](#tested-on).
 
-dgVoodoo2 and Xidi are **not included**. Download them from their own pages, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) and [Xidi](https://github.com/samuelgr/Xidi); they have their own licenses. Apply this **after** patching the game with the tool above (the `widescreen` or `full` profile gives the 1920x1080 picture that dgVoodoo2 then scales up).
+dgVoodoo2 and Xidi are **not included**. Download them from their own pages, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) and [Xidi](https://github.com/samuelgr/Xidi); they have their own licenses. Apply this **after** patching the game with the tool above (the `full` profile gives the 1920x1080 picture that dgVoodoo2 then scales up).
 
-**Graphics (dgVoodoo2):** following dgVoodoo2's own instructions for DirectDraw games, copy its 32-bit (x86) `DDraw.dll` and `D3DImm.dll` next to `Rally.exe`, then copy `dgVoodoo.conf` there too (keep a copy of yours first if you already have one). This configuration draws through DirectX 12, full screen, keeping the aspect ratio; it renders at **3840 x 2160** with 8x anti-aliasing and 16x filtering, with vertical sync on, no frame-rate limit and dgVoodoo2's watermark off. On a weaker PC, lower `Resolution` (for example `h:1920, v:1080`) and `Antialiasing` (for example `4x`) in the `[DirectX]` section.
+**Graphics (dgVoodoo2):** following dgVoodoo2's own instructions for DirectDraw games, copy its 32-bit (x86) `DDraw.dll` and `D3DImm.dll` next to `Rally.exe`, then copy `dgVoodoo.conf` there too (keep a copy of yours first if you already have one). This configuration draws through DirectX 12, full screen, keeping the aspect ratio; it renders at **3840 x 2160** with 8x anti-aliasing and 16x filtering, with vertical sync on, no frame-rate limit (set `FPSLimit = 75` if you try the experimental 50 Hz profiles) and dgVoodoo2's watermark off. On a weaker PC, lower `Resolution` (for example `h:1920, v:1080`) and `Antialiasing` (for example `4x`) in the `[DirectX]` section.
 
 **Xbox controller (Xidi):** copy Xidi's 32-bit `dinput.dll` next to `Rally.exe` (the game uses the old DirectInput, which Xidi replaces) and put `Xidi.ini` in the same folder. In plain words, this configuration uses Xidi's *StandardGamepad* layout with a custom mapper: both triggers go to the Y axis in opposite directions (so the game sees one pedal axis), the left stick's vertical movement is ignored, its horizontal movement keeps the template's default mapping, and force feedback is mapped only on the right motor. Then assign steering and pedals to those axes in the game's controller options.
 
@@ -125,10 +123,10 @@ This is an unofficial hobby project, not affiliated with the game's developer or
 |---|---|
 | Accepted `Rally.exe` | European 1.5, 1,114,190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
 | Also accepted | the same version already carrying a known community Windows-compatibility patch, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (whatever that patch did stays as it was) |
-| Result of `full` from the first one | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
+| Result of `full` from the first one | SHA-256 `d4966ff651c447cb285147e4b12c041b58bb949b811b18c2dbfb9ecefe554a20` |
 | Patch files | `patches/*.patch` (each line: `file offset in hex,new bytes in hex`) |
 | Profiles | `profiles/*.txt` |
 
-With the 50 Hz change, the fixed-step timing the game uses with Motion Smoothness on is 20 ms instead of 40 ms. `python3 tools/verify-profiles.py stock=<Rally.exe> modern=<other.exe>` re-checks every profile's result.
+With the experimental 50 Hz change, the fixed-step timing the game uses with Motion Smoothness on is 20 ms instead of 40 ms. `python3 tools/verify-profiles.py stock=<Rally.exe> modern=<other.exe>` re-checks every profile's result.
 
 </details>

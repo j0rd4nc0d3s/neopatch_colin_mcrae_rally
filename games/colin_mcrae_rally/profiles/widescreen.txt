@@ -1,6 +1,0 @@
-# neopatches profile
-title = Modern Windows fix + 1920x1080 widescreen (25 Hz physics, as the original game)
-order = 2
-patches = compat, widescreen-1080p
-result = stock | d4966ff651c447cb285147e4b12c041b58bb949b811b18c2dbfb9ecefe554a20
-result = modern | cc267992a3b16829bbc59f3cf0fbd7a005bf17b0de157d7cc9106ce79642b0ec
