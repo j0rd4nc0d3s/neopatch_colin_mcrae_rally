@@ -41,8 +41,7 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 | Profile | What it does | Pick it if... |
 |---|---|---|
 | `full` (recommended) | Modern Windows fix + 1920x1080 widescreen (original 25 Hz physics) | you want the best experience without changing how the game paces itself |
-| `full-50hz` (experimental) | `full` + 50 Hz physics | you want to experiment with smoother driving and accept that **the game may run sped up** |
-| `physics` (experimental) | Modern Windows fix + 50 Hz physics (original 4:3 picture) | same as above, without widescreen |
+| `physics` (experimental) | Modern Windows fix + 50 Hz physics (original 4:3 picture) | you want to experiment with smoother driving and accept that **the game may run sped up** |
 | `compat` | Only the modern Windows fix | the game does not start and you want the smallest change |
 
 ### What each change does
@@ -53,8 +52,8 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 
 ## Good to know
 
-- **The 50 Hz physics is experimental and not part of `full`.** With the `full-50hz` or `physics` profiles the game may run **sped up** (everything moves too fast). If you try it: switch **Motion Smoothness off** in the game's options and cap the frame rate at **75 FPS** in dgVoodoo2 (`FPSLimit = 75`). Results vary from PC to PC; if the game runs too fast, go back to `full`.
-- **Replays and ghost data saved at 25 Hz** may not play back correctly with the `full-50hz` or `physics` profiles. Back up your saved games.
+- **The 50 Hz physics is experimental and not part of `full`.** With the `physics` profile the game may run **sped up** (everything moves too fast). If you try it: switch **Motion Smoothness off** in the game's options and cap the frame rate at **75 FPS** in dgVoodoo2 (`FPSLimit = 75`). Results vary from PC to PC; if the game runs too fast, go back to `full`.
+- **Replays and ghost data saved at 25 Hz** may not play back correctly with the `physics` profile. Back up your saved games.
 - Some on-screen elements may not sit perfectly in widescreen (for instance the analog dials of some cars, the countdown, or vertical split screen). Not every element has been checked.
 - Resolutions above 2048 pixels wide can fail with this game. If you want 4K, keep the game at 1080p and let your wrapper (for example dgVoodoo2) upscale it.
 
@@ -125,7 +124,6 @@ This is an unofficial hobby project, not affiliated with the game's developer or
 | Accepted `Rally.exe` | European 1.5, 1,114,190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
 | Also accepted | the same version already carrying a known community Windows-compatibility patch, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (whatever that patch did stays as it was) |
 | Result of `full` from the first one | SHA-256 `d4966ff651c447cb285147e4b12c041b58bb949b811b18c2dbfb9ecefe554a20` |
-| Result of `full-50hz` from the first one | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
 | Patch files | `patches/*.patch` (each line: `file offset in hex,new bytes in hex`) |
 | Profiles | `profiles/*.txt` |
 

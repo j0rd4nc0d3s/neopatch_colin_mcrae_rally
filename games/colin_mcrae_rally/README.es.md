@@ -41,8 +41,7 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 | Perfil | Qué hace | Elígelo si... |
 |---|---|---|
 | `full` (recomendado) | Arreglo para Windows moderno + panorámico 1920x1080 (física original a 25 Hz) | quieres la mejor experiencia sin cambiar el ritmo del juego |
-| `full-50hz` (experimental) | `full` + física a 50 Hz | quieres experimentar con una conducción más fluida y aceptas que **el juego puede ir acelerado** |
-| `physics` (experimental) | Arreglo para Windows moderno + física a 50 Hz (imagen 4:3 original) | lo mismo, sin panorámico |
+| `physics` (experimental) | Arreglo para Windows moderno + física a 50 Hz (imagen 4:3 original) | quieres experimentar con una conducción más fluida y aceptas que **el juego puede ir acelerado** |
 | `compat` | Solo el arreglo para Windows moderno | el juego no arranca y quieres el cambio mínimo |
 
 ### Qué hace cada cambio
@@ -53,8 +52,8 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 
 ## Conviene saber
 
-- **La física a 50 Hz es experimental y no forma parte de `full`.** Con los perfiles `full-50hz` o `physics` el juego puede ir **acelerado** (todo se mueve demasiado rápido). Si lo pruebas: **desactiva el suavizado de movimiento** (*Motion Smoothness*) en las opciones del juego y limita los FPS a **75** en dgVoodoo2 (`FPSLimit = 75`). El resultado varía según el PC; si el juego va demasiado rápido, vuelve a `full`.
-- **Repeticiones y fantasmas guardados a 25 Hz** pueden no reproducirse bien con los perfiles `full-50hz` o `physics`. Haz copia de tus partidas guardadas.
+- **La física a 50 Hz es experimental y no forma parte de `full`.** Con el perfil `physics` el juego puede ir **acelerado** (todo se mueve demasiado rápido). Si lo pruebas: **desactiva el suavizado de movimiento** (*Motion Smoothness*) en las opciones del juego y limita los FPS a **75** en dgVoodoo2 (`FPSLimit = 75`). El resultado varía según el PC; si el juego va demasiado rápido, vuelve a `full`.
+- **Repeticiones y fantasmas guardados a 25 Hz** pueden no reproducirse bien con el perfil `physics`. Haz copia de tus partidas guardadas.
 - Algunos elementos de pantalla pueden no quedar perfectos en panorámico (por ejemplo los relojes analógicos de algunos coches, la cuenta atrás o la pantalla partida vertical). No se han revisado todos.
 - Con resoluciones de más de 2048 píxeles de ancho el juego puede fallar. Si quieres 4K, deja el juego en 1080p y que tu wrapper (por ejemplo dgVoodoo2) lo escale.
 
@@ -125,7 +124,6 @@ Es un proyecto aficionado no oficial, sin relación con la desarrolladora ni la 
 | `Rally.exe` admitido | Europeo 1.5, 1.114.190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
 | También admitido | la misma versión con un parche conocido de compatibilidad con Windows ya aplicado, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (lo que hiciera ese parche se queda como estaba) |
 | Resultado de `full` desde el primero | SHA-256 `d4966ff651c447cb285147e4b12c041b58bb949b811b18c2dbfb9ecefe554a20` |
-| Resultado de `full-50hz` desde el primero | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
 | Ficheros de parche | `patches/*.patch` (cada línea: `desplazamiento en hex,bytes nuevos en hex`) |
 | Perfiles | `profiles/*.txt` |
 
