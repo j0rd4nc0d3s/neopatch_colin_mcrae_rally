@@ -59,6 +59,23 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 - Some on-screen elements may not sit perfectly in widescreen (for instance the analog dials of some cars, the countdown, or vertical split screen). Not every element has been checked.
 - Resolutions above 2048 pixels wide can fail with this game. If you want 4K, keep the game at 1080p and let your wrapper (for example dgVoodoo2) upscale it.
 
+## My personal setup (reference only)
+
+Besides the patches, this repository includes the **author's personal configuration** for the two tools that were essential to play this game comfortably:
+
+| Files | Tool and version | What it is for |
+|---|---|---|
+| [`dgvoodoo/dgVoodoo.conf`](dgvoodoo/dgVoodoo.conf) | dgVoodoo2 **2.87.6** | Makes the game display correctly and render up to 4K |
+| [`xidi/Xidi.ini`](xidi/Xidi.ini) | Xidi **v5.0.0** | Play with an Xbox controller (Xbox Series X) |
+
+> **Important: this is my personal configuration and it may not work correctly on your PC.** It is published only as a reference. The result depends on your hardware (graphics card and CPU), your monitor (resolution and refresh rate) and your controller. The files are published exactly as I use them, unedited, and are the same setup described in [Tested on](#tested-on).
+
+dgVoodoo2 and Xidi are **not included**. Download them from their own pages, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) and [Xidi](https://github.com/samuelgr/Xidi); they have their own licenses. Apply this **after** patching the game with the tool above (the `widescreen` or `full` profile gives the 1920x1080 picture that dgVoodoo2 then scales up).
+
+**Graphics (dgVoodoo2):** following dgVoodoo2's own instructions for DirectDraw games, copy its 32-bit (x86) `DDraw.dll` and `D3DImm.dll` next to `Rally.exe`, then copy `dgVoodoo.conf` there too (keep a copy of yours first if you already have one). This configuration draws through DirectX 12, full screen, keeping the aspect ratio; it renders at **3840 x 2160** with 8x anti-aliasing and 16x filtering, with vertical sync on, no frame-rate limit and dgVoodoo2's watermark off. On a weaker PC, lower `Resolution` (for example `h:1920, v:1080`) and `Antialiasing` (for example `4x`) in the `[DirectX]` section.
+
+**Xbox controller (Xidi):** copy Xidi's 32-bit `dinput.dll` next to `Rally.exe` (the game uses the old DirectInput, which Xidi replaces) and put `Xidi.ini` in the same folder. In plain words, this configuration uses Xidi's *StandardGamepad* layout with a custom mapper: both triggers go to the Y axis in opposite directions (so the game sees one pedal axis), the left stick's vertical movement is ignored, its horizontal movement keeps the template's default mapping, and force feedback is mapped only on the right motor. Then assign steering and pedals to those axes in the game's controller options.
+
 ## Undo
 
 The tool saves your original file next to it with `.original` added at the end (`Rally.exe.original`). To go back:
