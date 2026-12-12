@@ -29,7 +29,7 @@ No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y
    - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
 4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
    - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Elige un perfil** (Enter para el recomendado, `full`) y escribe `Y` o `S` para confirmar.
+5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a la pregunta extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí). Escribe `Y` o `S` para confirmar.
 6. **Listo.** Arranca el juego como siempre.
 
 > Atajo: también puedes **arrastrar `Rally.exe` y soltarlo sobre `neopatches.bat`**.
@@ -52,7 +52,7 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 
 ## Conviene saber
 
-- **La física a 50 Hz es experimental y no forma parte de `full`.** Con el perfil `physics` el juego puede ir **acelerado** (todo se mueve demasiado rápido). Si lo pruebas: **desactiva el suavizado de movimiento** (*Motion Smoothness*) en las opciones del juego y limita los FPS a **75** en dgVoodoo2 (`FPSLimit = 75`). El resultado varía según el PC; si el juego va demasiado rápido, vuelve a `full`.
+- **La física a 50 Hz es experimental y no forma parte de `full`.** Con el perfil `physics` el juego puede ir **acelerado** (todo se mueve demasiado rápido). Si lo pruebas: **desactiva el suavizado de movimiento** (*Motion Smoothness*) en las opciones del juego y mantén los FPS limitados a **60** en dgVoodoo2 (`FPSLimit = 60`, ya es el valor de la configuración incluida). El resultado varía según el PC; si el juego va demasiado rápido, vuelve a `full`.
 - **Repeticiones y fantasmas guardados a 25 Hz** pueden no reproducirse bien con el perfil `physics`. Haz copia de tus partidas guardadas.
 - Algunos elementos de pantalla pueden no quedar perfectos en panorámico (por ejemplo los relojes analógicos de algunos coches, la cuenta atrás o la pantalla partida vertical). No se han revisado todos.
 - Con resoluciones de más de 2048 píxeles de ancho el juego puede fallar. Si quieres 4K, deja el juego en 1080p y que tu wrapper (por ejemplo dgVoodoo2) lo escale.
@@ -70,7 +70,7 @@ Además de los parches, este repositorio incluye la **configuración personal de
 
 dgVoodoo2 y Xidi **no están incluidos**. Descárgalos de sus propias páginas, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) y [Xidi](https://github.com/samuelgr/Xidi); tienen sus propias licencias. Aplícalo **después** de parchear el juego con la herramienta de arriba (el perfil `full` da la imagen a 1920x1080 que dgVoodoo2 escala después).
 
-**Gráficos (dgVoodoo2):** siguiendo las instrucciones del propio dgVoodoo2 para juegos DirectDraw, copia sus `DDraw.dll` y `D3DImm.dll` de 32 bits (x86) junto a `Rally.exe`, y copia también `dgVoodoo.conf` ahí (guarda antes una copia del tuyo si ya tienes uno). Esta configuración dibuja con DirectX 12, a pantalla completa y manteniendo la proporción; renderiza a **3840 x 2160** con antialiasing 8x y filtrado 16x, con sincronización vertical activada, sin límite de fotogramas (pon `FPSLimit = 75` si pruebas los perfiles experimentales de 50 Hz) y con la marca de agua de dgVoodoo2 desactivada. En un PC menos potente, baja `Resolution` (por ejemplo `h:1920, v:1080`) y `Antialiasing` (por ejemplo `4x`) en la sección `[DirectX]`.
+**Gráficos (dgVoodoo2):** siguiendo las instrucciones del propio dgVoodoo2 para juegos DirectDraw, copia sus `DDraw.dll` y `D3DImm.dll` de 32 bits (x86) junto a `Rally.exe`, y copia también `dgVoodoo.conf` ahí (el parcheador puede hacerlo por ti si respondes que sí a su pregunta de dgVoodoo2; si ya existía uno, se guarda como `dgVoodoo.conf.original`). Esta configuración dibuja con DirectX 12, a pantalla completa y manteniendo la proporción; renderiza a **3840 x 2160** con antialiasing 8x y filtrado 16x, con sincronización vertical activada, con **límite de 60 FPS** (`FPSLimit = 60`; el juego va bien a 60 siempre que el *suavizado de movimiento* esté desactivado en sus opciones) y con la marca de agua de dgVoodoo2 desactivada. En un PC menos potente, baja `Resolution` (por ejemplo `h:1920, v:1080`) y `Antialiasing` (por ejemplo `4x`) en la sección `[DirectX]`.
 
 **Mando de Xbox (Xidi):** copia el `dinput.dll` de 32 bits de Xidi junto a `Rally.exe` (el juego usa el DirectInput antiguo, que Xidi sustituye) y pon `Xidi.ini` en la misma carpeta. En cristiano, esta configuración usa la distribución *StandardGamepad* de Xidi con un mapeador personalizado: los dos gatillos van al eje Y en sentidos opuestos (así el juego ve un único eje de pedales), el movimiento vertical del stick izquierdo se ignora, su movimiento horizontal conserva el mapeo por defecto de la plantilla, y la vibración se asigna solo al motor derecho. Después, asigna dirección y pedales a esos ejes en las opciones de mando del juego.
 
