@@ -11,7 +11,7 @@ Each game lives in its own folder under [`games/`](games/) with everything it ne
 ## Principles
 
 - **No game files, ever.** Only the bytes that change are stored, as readable text. You need your own copy of each game.
-- **No copy-protection or disc-check removal.** Patches leave that exactly as the game does it.
+- **No copy-protection removal by default.** Patches leave the game's disc check as it is. The only exception is an optional, off-by-default **No-CD** question for old games whose disc you can no longer use on a PC without a CD drive; you need your own legitimate copy of the game.
 - **Safe by design.** Tools verify the SHA-256 of your file before and after patching, and always keep a backup of your original.
 - **Everything readable.** Open any file with Notepad and see exactly what it does.
 

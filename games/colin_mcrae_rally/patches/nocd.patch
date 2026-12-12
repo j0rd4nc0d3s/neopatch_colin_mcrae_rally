@@ -1,0 +1,6 @@
+# neopatches patch file. Lines are: <file offset in hex>,<new bytes in hex>
+# Only the bytes that change are stored; no game code is included.
+title = No-CD (the game no longer asks for the disc)
+description = The game looks for its CD in every CD drive and shows "PLEASE INSERT COLIN MCRAE RALLY CD-ROM" if it cannot find it. This makes that check always report that the disc is present, for people whose PC has no CD drive. It only works if the game's files are installed on the hard disk. Nothing else is changed.
+# mov eax,1 ; ret   at the start of the disc-check function (0x496CA0)
+96ca0,b801000000c3

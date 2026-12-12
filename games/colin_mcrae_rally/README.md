@@ -29,7 +29,7 @@ You do not have to guess whether it worked: this tool checks your `Rally.exe` an
    - If Windows says *"Windows protected your PC"*: click **More info**, then **Run anyway**. The tool is just text files; you can open `neopatches.bat` and `neopatches.ps1` with Notepad and read exactly what they do.
 4. **Pick your game file.** A window opens: choose the `Rally.exe` inside the game's install folder.
    - Easy way to find it: right-click the game's shortcut (desktop or Start menu) and choose **Open file location**. Typical places are `C:\Program Files (x86)\Codemasters\Colin McRae Rally` or `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Choose a profile** (press Enter for the recommended one, `full`) then answer the extra question: **dgVoodoo2 configuration** (copies `dgVoodoo.conf` next to the game; default yes). Type `Y` to confirm.
+5. **Choose a profile** (press Enter for the recommended one, `full`) then answer the extra questions: **dgVoodoo2 configuration** (copies `dgVoodoo.conf` next to the game; default yes) and **No-CD** (the game stops asking for the disc; default no). Type `Y` to confirm.
 6. **Done.** Start the game as usual.
 
 > Shortcut: you can also **drag `Rally.exe` and drop it onto `neopatches.bat`**.
@@ -98,7 +98,7 @@ Advanced: `powershell -File neopatches.ps1 -Restore "C:\path\to\Rally.exe"`.
 
 - It **only changes the bytes listed** in the plain-text files in the `patches` folder. Nothing is downloaded and nothing is sent anywhere.
 - It **contains no game files**. You need your own copy.
-- It **does not remove copy protection or disc checks.** Whatever the game does about that is left exactly as it is.
+- It **does not remove copy protection or disc checks, unless you ask for it.** The optional **No-CD** question (default: no) makes the game stop asking for its disc, for PCs without a CD drive. It does not install the game's files: they must already be on your hard disk, from your own copy of the game.
 - It checks the **SHA-256** of your file first, so it will not patch the wrong version, and it checks the result before writing it.
 
 ## Tested on

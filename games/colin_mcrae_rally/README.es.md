@@ -29,7 +29,7 @@ No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y
    - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
 4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
    - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a la pregunta extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí). Escribe `Y` o `S` para confirmar.
+5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a las preguntas extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí) y **No-CD** (el juego deja de pedir el disco; por defecto no). Escribe `Y` o `S` para confirmar.
 6. **Listo.** Arranca el juego como siempre.
 
 > Atajo: también puedes **arrastrar `Rally.exe` y soltarlo sobre `neopatches.bat`**.
@@ -98,7 +98,7 @@ Avanzado: `powershell -File neopatches.ps1 -Restore "C:\ruta\a\Rally.exe"`.
 
 - **Solo cambia los bytes indicados** en los ficheros de texto de la carpeta `patches`. No descarga nada ni envía nada a ningún sitio.
 - **No contiene ficheros del juego.** Necesitas tu propia copia.
-- **No quita protecciones ni comprobaciones de disco.** Lo que haga el juego en ese aspecto se queda exactamente como está.
+- **No quita protecciones ni comprobaciones de disco, salvo que lo pidas.** La pregunta opcional **No-CD** (por defecto: no) hace que el juego deje de pedir su disco, para PCs sin lector de CD. No instala los archivos del juego: ya deben estar en tu disco duro, de tu propia copia del juego.
 - Comprueba el **SHA-256** de tu fichero antes de empezar (no parchea la versión equivocada) y verifica el resultado antes de escribirlo.
 
 ## Probado en
