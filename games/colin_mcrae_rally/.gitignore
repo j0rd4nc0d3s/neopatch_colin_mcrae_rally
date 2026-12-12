@@ -12,5 +12,8 @@
 *.original
 *.neopatches-tmp
 
+# Windows "downloaded from the internet" marks
+*:Zone.Identifier
+
 # Your own private notes / files
 private/

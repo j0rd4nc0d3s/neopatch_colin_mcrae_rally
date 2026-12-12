@@ -3,3 +3,6 @@
 *.bat text eol=crlf
 *.txt text eol=lf
 *.patch text eol=lf
+# Third-party tool settings are stored exactly as published (no line-ending changes)
+*.conf -text
+*.ini -text
