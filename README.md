@@ -17,10 +17,10 @@ Each game lives in its own folder under [`games/`](games/) with everything it ne
 
 ## Contributing
 
-Nobody can change `main` directly except the maintainer. If you want a change:
+Nobody can push to `main` directly, not even the maintainer: every change goes through a pull request. If you want a change:
 
 1. **Open an issue** describing the problem or the idea (include your Windows version and graphics card for bug reports), or
-2. **Open a pull request** from your own fork. Every change needs the maintainer's approval before it is merged.
+2. **Open a pull request** from your own fork. Nothing is merged without the maintainer's approval.
 
 Please do not include game files (`.exe`, `.dll`, archives) in issues or pull requests.
 
@@ -30,4 +30,4 @@ The files in this repository are released under the [MIT License](LICENSE). The 
 
 ## En espa&ntilde;ol
 
-Repositorio de parches para que videojuegos clásicos de PC funcionen bien en un PC moderno. Cada juego tiene su carpeta en [`games/`](games/) con su herramienta para Windows, los parches en texto plano y las instrucciones paso a paso (ver la tabla de arriba). No incluye ficheros de los juegos ni elimina protecciones. Para pedir cambios, abre un *issue* o una *pull request*: solo el mantenedor puede modificar `main`.
+Repositorio de parches para que videojuegos clásicos de PC funcionen bien en un PC moderno. Cada juego tiene su carpeta en [`games/`](games/) con su herramienta para Windows, los parches en texto plano y las instrucciones paso a paso (ver la tabla de arriba). No incluye ficheros de los juegos ni elimina protecciones. Para pedir cambios, abre un *issue* o una *pull request*: nadie puede subir directamente a `main`, ni siquiera el mantenedor, y nada se acepta sin su aprobación.
