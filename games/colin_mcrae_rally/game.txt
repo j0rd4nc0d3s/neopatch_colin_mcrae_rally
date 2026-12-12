@@ -6,4 +6,4 @@ folders = C:\Program Files (x86)\Codemasters\Colin McRae Rally; C:\Program Files
 input = stock | 0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a | Colin McRae Rally 1.5 European, unmodified
 input = modern | c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042 | Colin McRae Rally 1.5 European that already has a known community Windows-compatibility patch
 note = On modern PCs this game usually also needs a DirectDraw/Direct3D compatibility wrapper (for example dgVoodoo2). neopatches does not include one.
-note = neopatches never touches the disc check: the game still behaves as before in that respect.
+note = The disc check is only changed if you answered yes to the optional No-CD question.

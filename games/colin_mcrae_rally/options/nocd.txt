@@ -1,0 +1,5 @@
+title = No-CD (do not ask for the game disc)
+order = 2
+default = no
+question = Does your PC have no CD drive, or do you not want to insert the game disc every time? This makes the game stop asking for the disc (the game must be installed on your hard disk).
+patch = nocd

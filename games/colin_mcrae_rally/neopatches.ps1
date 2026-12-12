@@ -4,16 +4,17 @@
 #
 #   Easiest:  double-click neopatches.bat   (or drop your Rally.exe onto it)
 #   Advanced: powershell -File neopatches.ps1 [<Rally.exe>] [-Profile <name>] [-Output <new exe>]
-#                                             [-Yes] [-Check] [-Restore] [-List]
+#                                             [-Option <name,name>] [-Yes] [-Check] [-Restore] [-List]
 #
 # Everything the tool changes is described in plain text files next to this script
-# (game.txt, patches\, profiles\). No game files are included: only the bytes that
+# (game.txt, patches\, profiles\, options\). No game files are included: only the bytes that
 # change.  No warranty.
 [CmdletBinding()]
 param(
   [Parameter(Position = 0)][string]$File,
   [string]$Profile,
   [string]$Output,
+  [string]$Option,
   [switch]$Yes,
   [switch]$Check,
   [switch]$Restore,
@@ -64,6 +65,22 @@ function ReadHunks([string]$path) {
 function ProfilesOf {
   $items = @()
   foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $Root 'profiles') -Filter '*.txt')) {
+    $info = ReadInfo $f.FullName
+    $order = 100
+    [void][int]::TryParse((First $info 'order'), [ref]$order)
+    $items += New-Object PSObject -Property @{
+      Name = [System.IO.Path]::GetFileNameWithoutExtension($f.Name)
+      Title = (First $info 'title'); Order = $order; Info = $info
+    }
+  }
+  return ($items | Sort-Object Order, Name)
+}
+
+function OptionsOf {
+  $items = @()
+  $dir = Join-Path $Root 'options'
+  if (-not (Test-Path -LiteralPath $dir)) { return @() }
+  foreach ($f in (Get-ChildItem -LiteralPath $dir -Filter '*.txt')) {
     $info = ReadInfo $f.FullName
     $order = 100
     [void][int]::TryParse((First $info 'order'), [ref]$order)
@@ -206,6 +223,34 @@ try {
   $patchNames = @()
   foreach ($line in $chosen.Info['patches']) { foreach ($n in $line.Split(',')) { if ($n.Trim() -ne '') { $patchNames += $n.Trim() } } }
 
+  # 3b) optional extras (options\*.txt): asked one by one, or given with -Option a,b
+  $wanted = @()
+  if ($Option) { foreach ($n in $Option.Split(',')) { if ($n.Trim() -ne '') { $wanted += $n.Trim().ToLower() } } }
+  $options = @(OptionsOf)
+  foreach ($w in $wanted) {
+    $known = $false
+    foreach ($o in $options) { if ($o.Name -eq $w) { $known = $true } }
+    if (-not $known) { Stop-Here ('Unknown option "' + $w + '".') }
+  }
+  $selected = @()
+  foreach ($o in $options) {
+    if ($Option -or $Yes) { $apply = ($wanted -contains $o.Name) }
+    else {
+      $defYes = ((First $o.Info 'default').ToLower() -eq 'yes')
+      Write-Host ''
+      Write-Host (First $o.Info 'question')
+      if ($defYes) { $hint = '[Y/n]' } else { $hint = '[y/N]' }
+      $a = (Read-Host ('Apply "' + $o.Title + '"? ' + $hint)).Trim().ToLower()
+      if ($a -eq '') { $apply = $defYes } else { $apply = ($a -eq 'y' -or $a -eq 'yes' -or $a -eq 's' -or $a -eq 'si') }
+    }
+    if ($apply) { $selected += $o }
+  }
+  $extraPatches = @()
+  foreach ($o in $selected) {
+    if ($o.Info.ContainsKey('patch')) { foreach ($n in $o.Info['patch']) { if ($n.Trim() -ne '') { $extraPatches += $n.Trim() } } }
+  }
+  $patchNames += $extraPatches
+
   # 4) show what will happen
   if ($Output) { $dest = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output) } else { $dest = $File }
   Write-Host ''
@@ -214,6 +259,7 @@ try {
     $pi = ReadInfo (Join-Path (Join-Path $Root 'patches') ($n + '.patch'))
     Write-Host ('  * ' + (First $pi 'title'))
   }
+  foreach ($o in $selected) { Write-Host ('  * Option: ' + $o.Title) }
   if ($Output) { Write-Host ('A new file will be written to: ' + $dest) }
   else { Write-Host ('Your file will be updated, and a backup saved as: ' + $backup) }
   if (-not $Yes) {
@@ -237,7 +283,8 @@ try {
   # 6) check the result against the hash stored in the profile
   $newSha = Sha256Of $new
   $expected = $null
-  if ($chosen.Info.ContainsKey('result')) {
+  # (the stored hashes only describe the profile alone; skip them when an option adds exe patches)
+  if ($chosen.Info.ContainsKey('result') -and $extraPatches.Count -eq 0) {
     foreach ($line in $chosen.Info['result']) {
       $p = $line.Split('|')
       if ($p.Count -ge 2 -and $p[0].Trim() -eq $label) { $expected = $p[1].Trim().ToLower() }
@@ -246,12 +293,24 @@ try {
   if ($expected -and $newSha -ne $expected) {
     throw 'The result does not match the expected one, so nothing was written. Please report this.'
   }
-  if ($newSha -eq $sha) {
+  $copies = @()
+  foreach ($o in $selected) {
+    if ($o.Info.ContainsKey('copy')) {
+      foreach ($c in $o.Info['copy']) {
+        $parts = $c.Split('>')
+        $src = Join-Path $Root $parts[0].Trim()
+        if (-not (Test-Path -LiteralPath $src)) { throw ('Option file missing: ' + $src) }
+        $copies += New-Object PSObject -Property @{ Source = $src; Name = $parts[1].Trim() }
+      }
+    }
+  }
+  if ($newSha -eq $sha -and $copies.Count -eq 0) {
     Write-Host 'This file already has these changes. Nothing to do.' -ForegroundColor Green
     exit 0
   }
 
   # 7) write (never half-written: temp file first, then move)
+  if ($newSha -ne $sha) {
   if (-not $Output) {
     if (-not (Test-Path -LiteralPath $backup)) {
       Copy-Item -LiteralPath $File -Destination $backup
@@ -263,6 +322,19 @@ try {
   $tmp = $dest + '.neopatches-tmp'
   [System.IO.File]::WriteAllBytes($tmp, $new)
   Move-Item -LiteralPath $tmp -Destination $dest -Force
+  }
+
+  # copy the files of the chosen options next to the exe (an existing file is kept as <name>.original)
+  $destDir = Split-Path -Parent $dest
+  foreach ($c in $copies) {
+    $target = Join-Path $destDir $c.Name
+    if ((Test-Path -LiteralPath $target) -and -not (Test-Path -LiteralPath ($target + '.original'))) {
+      Copy-Item -LiteralPath $target -Destination ($target + '.original')
+      Write-Host ('Backup saved: ' + $target + '.original')
+    }
+    Copy-Item -LiteralPath $c.Source -Destination $target -Force
+    Write-Host ('Copied: ' + $target)
+  }
 
   Write-Host ''
   Write-Host ('Done: ' + $dest) -ForegroundColor Green

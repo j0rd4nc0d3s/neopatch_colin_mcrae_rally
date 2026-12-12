@@ -1,0 +1,8 @@
+# neopatches option: asks a question and, if answered yes, applies extra things.
+#   patch = <patch name>          bytes added to the exe (patches\<name>.patch)
+#   copy  = <source> > <name>     file copied next to the exe (source is relative to this tool's folder)
+title = dgVoodoo2 configuration (author's setup)
+order = 1
+default = yes
+question = Copy the dgVoodoo2 configuration (dgVoodoo.conf: up to 4K, 60 FPS limit) next to the game? You still need to download dgVoodoo2's DLLs yourself.
+copy = dgvoodoo\dgVoodoo.conf > dgVoodoo.conf

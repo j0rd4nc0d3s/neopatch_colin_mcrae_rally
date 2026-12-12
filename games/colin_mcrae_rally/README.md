@@ -29,7 +29,7 @@ You do not have to guess whether it worked: this tool checks your `Rally.exe` an
    - If Windows says *"Windows protected your PC"*: click **More info**, then **Run anyway**. The tool is just text files; you can open `neopatches.bat` and `neopatches.ps1` with Notepad and read exactly what they do.
 4. **Pick your game file.** A window opens: choose the `Rally.exe` inside the game's install folder.
    - Easy way to find it: right-click the game's shortcut (desktop or Start menu) and choose **Open file location**. Typical places are `C:\Program Files (x86)\Codemasters\Colin McRae Rally` or `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Choose a profile** (press Enter for the recommended one, `full`) and type `Y` to confirm.
+5. **Choose a profile** (press Enter for the recommended one, `full`) then answer the extra questions: **dgVoodoo2 configuration** (copies `dgVoodoo.conf` next to the game; default yes) and **No-CD** (the game stops asking for the disc; default no). Type `Y` to confirm.
 6. **Done.** Start the game as usual.
 
 > Shortcut: you can also **drag `Rally.exe` and drop it onto `neopatches.bat`**.
@@ -52,7 +52,7 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 
 ## Good to know
 
-- **The 50 Hz physics is experimental and not part of `full`.** With the `physics` profile the game may run **sped up** (everything moves too fast). If you try it: switch **Motion Smoothness off** in the game's options and cap the frame rate at **75 FPS** in dgVoodoo2 (`FPSLimit = 75`). Results vary from PC to PC; if the game runs too fast, go back to `full`.
+- **The 50 Hz physics is experimental and not part of `full`.** With the `physics` profile the game may run **sped up** (everything moves too fast). If you try it: switch **Motion Smoothness off** in the game's options and keep the frame rate capped at **60 FPS** in dgVoodoo2 (`FPSLimit = 60`, already the default in the included configuration). Results vary from PC to PC; if the game runs too fast, go back to `full`.
 - **Replays and ghost data saved at 25 Hz** may not play back correctly with the `physics` profile. Back up your saved games.
 - Some on-screen elements may not sit perfectly in widescreen (for instance the analog dials of some cars, the countdown, or vertical split screen). Not every element has been checked.
 - Resolutions above 2048 pixels wide can fail with this game. If you want 4K, keep the game at 1080p and let your wrapper (for example dgVoodoo2) upscale it.
@@ -70,7 +70,7 @@ Besides the patches, this repository includes the **author's personal configurat
 
 dgVoodoo2 and Xidi are **not included**. Download them from their own pages, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) and [Xidi](https://github.com/samuelgr/Xidi); they have their own licenses. Apply this **after** patching the game with the tool above (the `full` profile gives the 1920x1080 picture that dgVoodoo2 then scales up).
 
-**Graphics (dgVoodoo2):** following dgVoodoo2's own instructions for DirectDraw games, copy its 32-bit (x86) `DDraw.dll` and `D3DImm.dll` next to `Rally.exe`, then copy `dgVoodoo.conf` there too (keep a copy of yours first if you already have one). This configuration draws through DirectX 12, full screen, keeping the aspect ratio; it renders at **3840 x 2160** with 8x anti-aliasing and 16x filtering, with vertical sync on, no frame-rate limit (set `FPSLimit = 75` if you try the experimental 50 Hz profiles) and dgVoodoo2's watermark off. On a weaker PC, lower `Resolution` (for example `h:1920, v:1080`) and `Antialiasing` (for example `4x`) in the `[DirectX]` section.
+**Graphics (dgVoodoo2):** following dgVoodoo2's own instructions for DirectDraw games, copy its 32-bit (x86) `DDraw.dll` and `D3DImm.dll` next to `Rally.exe`, then copy `dgVoodoo.conf` there too (the patcher can do this for you when you answer yes to its dgVoodoo2 question; an existing one is kept as `dgVoodoo.conf.original`). This configuration draws through DirectX 12, full screen, keeping the aspect ratio; it renders at **3840 x 2160** with 8x anti-aliasing and 16x filtering, with vertical sync on, a **60 FPS limit** (`FPSLimit = 60`; the game runs correctly at 60 as long as *Motion Smoothness* is switched off in its options) and dgVoodoo2's watermark off. On a weaker PC, lower `Resolution` (for example `h:1920, v:1080`) and `Antialiasing` (for example `4x`) in the `[DirectX]` section.
 
 **Xbox controller (Xidi):** copy Xidi's 32-bit `dinput.dll` next to `Rally.exe` (the game uses the old DirectInput, which Xidi replaces) and put `Xidi.ini` in the same folder. In plain words, this configuration uses Xidi's *StandardGamepad* layout with a custom mapper: both triggers go to the Y axis in opposite directions (so the game sees one pedal axis), the left stick's vertical movement is ignored, its horizontal movement keeps the template's default mapping, and force feedback is mapped only on the right motor. Then assign steering and pedals to those axes in the game's controller options.
 
@@ -98,7 +98,7 @@ Advanced: `powershell -File neopatches.ps1 -Restore "C:\path\to\Rally.exe"`.
 
 - It **only changes the bytes listed** in the plain-text files in the `patches` folder. Nothing is downloaded and nothing is sent anywhere.
 - It **contains no game files**. You need your own copy.
-- It **does not remove copy protection or disc checks.** Whatever the game does about that is left exactly as it is.
+- It **does not remove copy protection or disc checks, unless you ask for it.** The optional **No-CD** question (default: no) makes the game stop asking for its disc, for PCs without a CD drive. It does not install the game's files: they must already be on your hard disk, from your own copy of the game.
 - It checks the **SHA-256** of your file first, so it will not patch the wrong version, and it checks the result before writing it.
 
 ## Tested on
