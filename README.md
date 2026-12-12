@@ -6,7 +6,7 @@ Each game lives in its own folder under [`games/`](games/) with everything it ne
 
 | Game | What you get |
 |---|---|
-| [Colin McRae Rally (1998)](games/colin_mcrae_rally/README.md) ([espa&ntilde;ol](games/colin_mcrae_rally/README.es.md)) | Modern Windows fix, 1920x1080 widescreen and 50 Hz physics |
+| [Colin McRae Rally (1998)](games/colin_mcrae_rally/README.md) ([espa&ntilde;ol](games/colin_mcrae_rally/README.es.md)) | Modern Windows fix and 1920x1080 widescreen (50 Hz physics as an experimental option) |
 
 ## Principles
 
