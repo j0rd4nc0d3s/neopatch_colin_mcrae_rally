@@ -23,9 +23,9 @@ No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y
 
 ## Paso a paso (sin conocimientos técnicos)
 
-1. **Descarga la herramienta.** En esta página pulsa el botón verde **Code** y luego **Download ZIP**.
-2. **Descomprímela.** Clic derecho sobre el `.zip` y **Extraer todo...** (no ejecutes nada desde dentro del zip; no funciona).
-3. **Ábrela.** En la carpeta descomprimida, doble clic en **`neopatches.bat`**.
+1. **Descarga este repositorio.** En la página del repositorio pulsa el botón verde **Code** y luego **Download ZIP**.
+2. **Descomprímelo.** Clic derecho sobre el `.zip` y **Extraer todo...** (no ejecutes nada desde dentro del zip; no funciona).
+3. **Abre la herramienta.** En la carpeta descomprimida entra en `games`, luego en `colin_mcrae_rally`, y haz doble clic en **`neopatches.bat`**.
    - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
 4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
    - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
@@ -81,7 +81,7 @@ Avanzado: `powershell -File neopatches.ps1 -Restore "C:\ruta\a\Rally.exe"`.
 
 ## Qué hace y qué no hace esta herramienta
 
-- **Solo cambia los bytes indicados** en los ficheros de texto de `games/colin-mcrae-rally-1998/patches`. No descarga nada ni envía nada a ningún sitio.
+- **Solo cambia los bytes indicados** en los ficheros de texto de la carpeta `patches`. No descarga nada ni envía nada a ningún sitio.
 - **No contiene ficheros del juego.** Necesitas tu propia copia.
 - **No quita protecciones ni comprobaciones de disco.** Lo que haga el juego en ese aspecto se queda exactamente como está.
 - Comprueba el **SHA-256** de tu fichero antes de empezar (no parchea la versión equivocada) y verifica el resultado antes de escribirlo.
@@ -95,11 +95,11 @@ Desarrollado y probado en un PC:
 - RAM: 32 GB DDR5, CL30
 - GPU: NVIDIA RTX 5070 Ti
 
-Puede comportarse de otra forma en otro hardware. Se agradecen los informes; indica tu versión de Windows, tu tarjeta gráfica y el perfil usado.
+Puede comportarse de otra forma en otro hardware. Se agradecen los informes como issue de GitHub; indica tu versión de Windows, tu tarjeta gráfica y el perfil usado.
 
 ## Úsalo bajo tu responsabilidad
 
-Es un proyecto aficionado no oficial, sin relación con la desarrolladora ni la editora del juego. Modificar un programa puede romperlo. La herramienta guarda una copia, pero eres responsable de tus ficheros; haz también copia de tus partidas guardadas. Se ofrece "tal cual", sin garantía de ningún tipo.
+Es un proyecto aficionado no oficial, sin relación con la desarrolladora ni la editora del juego. Modificar un programa puede romperlo. La herramienta guarda una copia, pero eres responsable de tus ficheros; haz también copia de tus partidas guardadas. Se ofrece "tal cual", sin garantía de ningún tipo. La licencia MIT de este repositorio cubre solo estos ficheros; no da ningún derecho sobre el juego.
 
 <details>
 <summary>Detalles técnicos</summary>
@@ -109,9 +109,9 @@ Es un proyecto aficionado no oficial, sin relación con la desarrolladora ni la 
 | `Rally.exe` admitido | Europeo 1.5, 1.114.190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
 | También admitido | la misma versión con un parche conocido de compatibilidad con Windows ya aplicado, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (lo que hiciera ese parche se queda como estaba) |
 | Resultado de `full` desde el primero | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
-| Ficheros de parche | `games/colin-mcrae-rally-1998/patches/*.patch` (cada línea: `desplazamiento en hex,bytes nuevos en hex`) |
-| Perfiles | `games/colin-mcrae-rally-1998/profiles/*.txt` |
+| Ficheros de parche | `patches/*.patch` (cada línea: `desplazamiento en hex,bytes nuevos en hex`) |
+| Perfiles | `profiles/*.txt` |
 
-Con el cambio de 50 Hz, el paso de tiempo fijo que usa el juego con el suavizado de movimiento es de 20 ms en lugar de 40 ms. `python3 tools/verify-profiles.py colin-mcrae-rally-1998 stock=<Rally.exe> modern=<otro.exe>` vuelve a comprobar el resultado de cada perfil.
+Con el cambio de 50 Hz, el paso de tiempo fijo que usa el juego con el suavizado de movimiento es de 20 ms en lugar de 40 ms. `python3 tools/verify-profiles.py stock=<Rally.exe> modern=<otro.exe>` vuelve a comprobar el resultado de cada perfil.
 
 </details>

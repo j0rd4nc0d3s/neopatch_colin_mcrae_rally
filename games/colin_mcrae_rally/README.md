@@ -1,0 +1,117 @@
+# Colin McRae Rally (1998) - modern PC patches
+
+**Make Colin McRae Rally (PC, 1998) run properly on a modern Windows PC: widescreen 1920x1080 and smoother 50 Hz driving, with one double-click.**
+
+This tool changes the `Rally.exe` of **your own copy of the game**. It does nothing until you confirm, and it always keeps a backup of your original file.
+
+[Leer en espa&ntilde;ol](README.es.md)
+
+---
+
+## Step 0 - Update the game to version 1.5 (European) first
+
+This tool only works on **Colin McRae Rally updated to the official 1.5 European patch**. Install the game from your own copy, then install that official update from the publisher, *before* using this tool.
+
+You do not have to guess whether it worked: this tool checks your `Rally.exe` and, if it is not the right version, it says so and changes nothing. The American version has a different `Rally.exe` and is not supported.
+
+## What you need
+
+- A Windows PC (Windows 7 or newer). Nothing to install.
+- **Your own copy of the game**, installed and updated to **1.5 European** (Step 0).
+- **A DirectDraw/Direct3D compatibility wrapper** such as dgVoodoo2. It is not included. On modern PCs this old game usually needs one to display correctly, especially at 1920x1080.
+- About five minutes.
+
+## Step by step (no technical knowledge needed)
+
+1. **Download this repository.** On the repository page click the green **Code** button, then **Download ZIP**.
+2. **Extract it.** Right-click the downloaded `.zip` and choose **Extract All...**. (Do not run anything from inside the zip window; it will not work.)
+3. **Start the tool.** In the extracted folder open `games`, then `colin_mcrae_rally`, and double-click **`neopatches.bat`**.
+   - If Windows says *"Windows protected your PC"*: click **More info**, then **Run anyway**. The tool is just text files; you can open `neopatches.bat` and `neopatches.ps1` with Notepad and read exactly what they do.
+4. **Pick your game file.** A window opens: choose the `Rally.exe` inside the game's install folder.
+   - Easy way to find it: right-click the game's shortcut (desktop or Start menu) and choose **Open file location**. Typical places are `C:\Program Files (x86)\Codemasters\Colin McRae Rally` or `C:\Program Files\Codemasters\Colin McRae Rally`.
+5. **Choose a profile** (press Enter for the recommended one, `full`) and type `Y` to confirm.
+6. **Done.** Start the game as usual.
+
+> Shortcut: you can also **drag `Rally.exe` and drop it onto `neopatches.bat`**.
+
+If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an *access denied* error, right-click `neopatches.bat` and choose **Run as administrator**.
+
+## Profiles
+
+| Profile | What it does | Pick it if... |
+|---|---|---|
+| `full` (recommended) | Modern Windows fix + 1920x1080 widescreen + 50 Hz physics | you want the best experience |
+| `widescreen` | Modern Windows fix + 1920x1080 widescreen | you do not want to change how the cars feel |
+| `physics` | Modern Windows fix + 50 Hz physics (original 4:3 picture) | you only want smoother driving |
+| `compat` | Only the modern Windows fix | the game does not start and you want the smallest change |
+
+### What each change does
+
+- **Modern Windows fix.** Lets the game start on Windows 7 and newer: it replaces the Windows version check and the direct VGA palette hardware access that modern Windows does not allow.
+- **1920x1080 widescreen.** Forces a 1920x1080 video mode, re-lays out the menus and the race display inside a 4:3 area anchored to the screen edges, and widens the field of view so the picture is not stretched.
+- **50 Hz physics.** In single player the game simulates 50 steps per second instead of 25, which feels much smoother. Split screen stays at 25 Hz.
+
+## Good to know
+
+- **Keep "Motion Smoothness" switched on** in the game's options. This is the setting the 50 Hz change was developed and tested with; other settings may pace the game differently.
+- In a race the game runs at 50 FPS (it follows the 50 Hz physics). Your monitor may report a different refresh rate, especially with variable refresh (G-Sync/FreeSync); that is normal.
+- **Replays and ghost data saved at 25 Hz** may not play back correctly with the `full` or `physics` profiles. Back up your saved games.
+- Some on-screen elements may not sit perfectly in widescreen (for instance the analog dials of some cars, the countdown, or vertical split screen). Not every element has been checked.
+- Resolutions above 2048 pixels wide can fail with this game. If you want 4K, keep the game at 1080p and let your wrapper (for example dgVoodoo2) upscale it.
+
+## Undo
+
+The tool saves your original file next to it with `.original` added at the end (`Rally.exe.original`). To go back:
+
+1. Open the game folder in File Explorer and turn on **View -> Show -> File name extensions**.
+2. Delete (or rename) the patched `Rally.exe`.
+3. Rename `Rally.exe.original` back to `Rally.exe`.
+
+Advanced: `powershell -File neopatches.ps1 -Restore "C:\path\to\Rally.exe"`.
+
+## Troubleshooting
+
+| What you see | What it means / what to do |
+|---|---|
+| *"This file is not one of the versions this tool knows"* | Your `Rally.exe` is not the European 1.5 one (other language, not updated yet, or already modified). The message lists the exact versions supported. Do Step 0, then try again. Nothing was changed. |
+| *"Access denied"* / *"UnauthorizedAccess"* | Run `neopatches.bat` as administrator (see above). |
+| The black window closes immediately | Open `neopatches.bat` from the extracted folder, not from inside the zip. |
+| The game does not start after patching | Restore the original (see **Undo**) and try the `compat` profile. Check that your compatibility wrapper (dgVoodoo2 or similar) is installed and working. |
+| An antivirus complains about the patched game | A patched `.exe` can look unusual to an antivirus. The tool is plain text you can read; if in doubt, do not use it. |
+
+## What this tool will and will not do
+
+- It **only changes the bytes listed** in the plain-text files in the `patches` folder. Nothing is downloaded and nothing is sent anywhere.
+- It **contains no game files**. You need your own copy.
+- It **does not remove copy protection or disc checks.** Whatever the game does about that is left exactly as it is.
+- It checks the **SHA-256** of your file first, so it will not patch the wrong version, and it checks the result before writing it.
+
+## Tested on
+
+Developed and tested on one PC:
+
+- Motherboard: ROG STRIX B650-E-I
+- CPU: AMD Ryzen 5 9600X
+- RAM: 32 GB DDR5, CL30
+- GPU: NVIDIA RTX 5070 Ti
+
+It may behave differently on other hardware. Reports are welcome as a GitHub issue; please include your Windows version, graphics card and the profile you used.
+
+## Use at your own risk
+
+This is an unofficial hobby project, not affiliated with the game's developer or publisher. Modifying a program can break it. The tool keeps a backup, but you are responsible for your own files; back up your saved games too. Provided "as is", without warranty of any kind. The MIT license of this repository covers these files only; it grants no rights over the game itself.
+
+<details>
+<summary>Technical details</summary>
+
+| | |
+|---|---|
+| Accepted `Rally.exe` | European 1.5, 1,114,190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
+| Also accepted | the same version already carrying a known community Windows-compatibility patch, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (whatever that patch did stays as it was) |
+| Result of `full` from the first one | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
+| Patch files | `patches/*.patch` (each line: `file offset in hex,new bytes in hex`) |
+| Profiles | `profiles/*.txt` |
+
+With the 50 Hz change, the fixed-step timing the game uses with Motion Smoothness on is 20 ms instead of 40 ms. `python3 tools/verify-profiles.py stock=<Rally.exe> modern=<other.exe>` re-checks every profile's result.
+
+</details>

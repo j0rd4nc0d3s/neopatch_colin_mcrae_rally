@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
-"""Check that every profile of a game produces the SHA-256 it promises.
+"""Check that every profile produces the SHA-256 it promises.
 
-For contributors: it re-implements, in Python, what neopatches.ps1 does, so a
-profile can be tested on any OS. You need your own copy of each input file.
+It re-implements, in Python, what neopatches.ps1 does, so the profiles can be
+tested on any OS. You need your own copy of each input file (never commit them).
 
-    python3 tools/verify-profiles.py colin-mcrae-rally-1998 stock=/path/Rally.exe modern=/path/Rally_modern.exe
+    python3 tools/verify-profiles.py stock=/path/Rally.exe modern=/path/Rally_other.exe
 
-Nothing is written; the game files are only read.
+The labels (stock, modern) are the ones defined in game.txt. Nothing is written;
+the game files are only read.
 """
 import hashlib
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent  # the colin_mcrae_rally folder
 
 
 def read_info(path):
@@ -37,13 +38,12 @@ def read_hunks(path):
 
 
 def main():
-    if len(sys.argv) < 3:
+    if len(sys.argv) < 2:
         raise SystemExit(__doc__)
-    game_dir = ROOT / "games" / sys.argv[1]
-    game = read_info(game_dir / "game.txt")
+    game = read_info(ROOT / "game.txt")
     known = {p[1].strip().lower(): p[0].strip() for p in (l.split("|") for l in game["input"])}
     inputs = {}
-    for arg in sys.argv[2:]:
+    for arg in sys.argv[1:]:
         label, path = arg.split("=", 1)
         data = Path(path).read_bytes()
         sha = hashlib.sha256(data).hexdigest()
@@ -51,20 +51,19 @@ def main():
             raise SystemExit(f"{path}: SHA-256 {sha} is not the input labelled {label!r}")
         inputs[label] = data
     bad = 0
-    for prof_file in sorted((game_dir / "profiles").glob("*.txt")):
+    for prof_file in sorted((ROOT / "profiles").glob("*.txt")):
         prof = read_info(prof_file)
         names = [n.strip() for line in prof["patches"] for n in line.split(",") if n.strip()]
         results = {r.split("|")[0].strip(): r.split("|")[1].strip().lower() for r in prof.get("result", [])}
         for label, data in inputs.items():
             out = bytearray(data)
             for n in names:
-                for off, new in read_hunks(game_dir / "patches" / f"{n}.patch"):
+                for off, new in read_hunks(ROOT / "patches" / f"{n}.patch"):
                     if off + len(new) > len(out):
                         raise SystemExit(f"patch {n} does not fit")
                     out[off:off + len(new)] = new
             got = hashlib.sha256(bytes(out)).hexdigest()
-            want = results.get(label)
-            ok = want == got
+            ok = results.get(label) == got
             bad += not ok
             print(f"{'OK  ' if ok else 'FAIL'} {prof_file.stem:12} from {label:7} {got[:16]}")
     raise SystemExit(1 if bad else 0)

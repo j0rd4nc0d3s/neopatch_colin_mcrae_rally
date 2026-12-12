@@ -1,17 +1,17 @@
-# neopatches - profile based patcher for classic PC game executables
+# Colin McRae Rally (1998, PC) - modern PC patcher
 # Windows 7 or newer (PowerShell 2.0+). No installation, no admin rights needed
 # unless the game lives in "Program Files".
 #
-#   Easiest:  double-click neopatches.bat   (or drop your game .exe onto it)
-#   Advanced: powershell -File neopatches.ps1 [-File <exe>] [-Game <folder>] [-Profile <name>]
-#                                             [-Output <new exe>] [-Yes] [-Check] [-Restore] [-List]
+#   Easiest:  double-click neopatches.bat   (or drop your Rally.exe onto it)
+#   Advanced: powershell -File neopatches.ps1 [<Rally.exe>] [-Profile <name>] [-Output <new exe>]
+#                                             [-Yes] [-Check] [-Restore] [-List]
 #
-# Everything the tool changes is described in plain text files under "games\".
-# No game files are included: only the bytes that change.  No warranty.
+# Everything the tool changes is described in plain text files next to this script
+# (game.txt, patches\, profiles\). No game files are included: only the bytes that
+# change.  No warranty.
 [CmdletBinding()]
 param(
   [Parameter(Position = 0)][string]$File,
-  [string]$Game,
   [string]$Profile,
   [string]$Output,
   [switch]$Yes,
@@ -61,18 +61,9 @@ function ReadHunks([string]$path) {
   }
 }
 
-function GameNames {
-  $dir = Join-Path $Root 'games'
-  if (-not (Test-Path -LiteralPath $dir)) { return }
-  foreach ($d in (Get-ChildItem -LiteralPath $dir | Where-Object { $_.PSIsContainer })) {
-    if (Test-Path -LiteralPath (Join-Path $d.FullName 'game.txt')) { $d.Name }
-  }
-}
-
-function ProfilesOf([string]$gameDir) {
-  $dir = Join-Path $gameDir 'profiles'
+function ProfilesOf {
   $items = @()
-  foreach ($f in (Get-ChildItem -LiteralPath $dir -Filter '*.txt')) {
+  foreach ($f in (Get-ChildItem -LiteralPath (Join-Path $Root 'profiles') -Filter '*.txt')) {
     $info = ReadInfo $f.FullName
     $order = 100
     [void][int]::TryParse((First $info 'order'), [ref]$order)
@@ -146,62 +137,31 @@ function Stop-Here([string]$message) {
 
 # ---------------------------------------------------------------- main
 try {
-  $games = @(GameNames)
-  if ($games.Count -eq 0) { Stop-Here 'No games found. The "games" folder is missing or empty.' }
+  $gameInfo = ReadInfo (Join-Path $Root 'game.txt')
+  $profiles = @(ProfilesOf)
+  if ($profiles.Count -eq 0) { Stop-Here 'No profiles found. The "profiles" folder is missing or empty.' }
 
   if ($List) {
-    foreach ($g in $games) {
-      $gi = ReadInfo (Join-Path (Join-Path (Join-Path $Root 'games') $g) 'game.txt')
-      Write-Host ($g + '  -  ' + (First $gi 'name'))
-      foreach ($p in (ProfilesOf (Join-Path (Join-Path $Root 'games') $g))) { Write-Host ('    ' + $p.Name + '  -  ' + $p.Title) }
-    }
+    foreach ($p in $profiles) { Write-Host ($p.Name + '  -  ' + $p.Title) }
     exit 0
   }
 
-  Write-Host 'neopatches - profile based patcher for classic PC game executables'
+  Write-Host (First $gameInfo 'name')
 
   # 1) the file
   if ($File) {
     $File = (Resolve-Path -LiteralPath $File).Path
     if ($Restore) { DoRestore $File }
-  }
-
-  # 2) the game
-  if (-not $Game) {
-    if ($File) {
-      # try to recognise the game from the file itself
-      $sha0 = Sha256Of ([System.IO.File]::ReadAllBytes($File))
-      foreach ($g in $games) {
-        $gi = ReadInfo (Join-Path (Join-Path (Join-Path $Root 'games') $g) 'game.txt')
-        if (MatchInput $gi $sha0) { $Game = $g; break }
-      }
-    }
-  }
-  if (-not $Game) {
-    $labels = @()
-    foreach ($g in $games) {
-      $gi = ReadInfo (Join-Path (Join-Path (Join-Path $Root 'games') $g) 'game.txt')
-      $labels += (First $gi 'name')
-    }
-    $Game = $games[(PickIndex 'Which game do you want to patch?' $labels 0)]
-  }
-  if ($games -notcontains $Game) { Stop-Here ('Unknown game "' + $Game + '". Known games: ' + ($games -join ', ')) }
-  $gameDir = Join-Path (Join-Path $Root 'games') $Game
-  $gameInfo = ReadInfo (Join-Path $gameDir 'game.txt')
-  Write-Host ('Game: ' + (First $gameInfo 'name'))
-
-  if (-not $File) {
+  } else {
     Write-Host ('A window will open: pick your ' + (First $gameInfo 'target') + ' (it is inside the game install folder).')
     $File = AskForFile $gameInfo
     if (-not $File) { Stop-Here 'No file selected.' }
     $File = (Resolve-Path -LiteralPath $File).Path
   }
   $backup = $File + '.original'
-
-  # undo
   if ($Restore) { DoRestore $File }
 
-  # 3) identify the file
+  # 2) identify the file
   $data = [System.IO.File]::ReadAllBytes($File)
   $sha = Sha256Of $data
   Write-Host ('File: ' + $File)
@@ -209,7 +169,7 @@ try {
   $label = MatchInput $gameInfo $sha
   if (-not $label) {
     # maybe it is already patched by this tool?
-    foreach ($p in @(ProfilesOf $gameDir)) {
+    foreach ($p in $profiles) {
       if ($p.Info.ContainsKey('result')) {
         foreach ($line in $p.Info['result']) {
           $parts = $line.Split('|')
@@ -227,15 +187,14 @@ try {
       Write-Host ('  - ' + $p[2].Trim())
       Write-Host ('    SHA-256 ' + $p[1].Trim())
     }
-    Stop-Here 'Nothing was changed. First update the game to the official 1.5 European patch (see Step 0 in README.md).'
+    Stop-Here 'Nothing was changed. First update the game to the official 1.5 European patch (see Step 0 in the README).'
   }
   if ($Check) {
     Write-Host ('This file is a known version: ' + $label) -ForegroundColor Green
     exit 0
   }
 
-  # 4) the profile
-  $profiles = @(ProfilesOf $gameDir)
+  # 3) the profile
   if (-not $Profile) {
     $labels = @()
     foreach ($p in $profiles) { $labels += ($p.Name + '  -  ' + $p.Title) }
@@ -247,12 +206,12 @@ try {
   $patchNames = @()
   foreach ($line in $chosen.Info['patches']) { foreach ($n in $line.Split(',')) { if ($n.Trim() -ne '') { $patchNames += $n.Trim() } } }
 
-  # 5) show what will happen
+  # 4) show what will happen
   if ($Output) { $dest = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Output) } else { $dest = $File }
   Write-Host ''
   Write-Host ('Profile: ' + $chosen.Title)
   foreach ($n in $patchNames) {
-    $pi = ReadInfo (Join-Path (Join-Path $gameDir 'patches') ($n + '.patch'))
+    $pi = ReadInfo (Join-Path (Join-Path $Root 'patches') ($n + '.patch'))
     Write-Host ('  * ' + (First $pi 'title'))
   }
   if ($Output) { Write-Host ('A new file will be written to: ' + $dest) }
@@ -262,11 +221,11 @@ try {
     if ($a -ne '' -and $a -ne 'y' -and $a -ne 'yes' -and $a -ne 's' -and $a -ne 'si') { Write-Host 'Cancelled. Nothing was changed.'; exit 0 }
   }
 
-  # 6) apply
+  # 5) apply
   $new = New-Object byte[] $data.Length
   [Array]::Copy($data, $new, $data.Length)
   foreach ($n in $patchNames) {
-    $pp = Join-Path (Join-Path $gameDir 'patches') ($n + '.patch')
+    $pp = Join-Path (Join-Path $Root 'patches') ($n + '.patch')
     if (-not (Test-Path -LiteralPath $pp)) { throw ('Patch file missing: ' + $pp) }
     foreach ($h in @(ReadHunks $pp)) {
       $len = [int]($h.Hex.Length / 2)
@@ -275,7 +234,7 @@ try {
     }
   }
 
-  # 7) check the result against the hash stored in the profile
+  # 6) check the result against the hash stored in the profile
   $newSha = Sha256Of $new
   $expected = $null
   if ($chosen.Info.ContainsKey('result')) {
@@ -292,7 +251,7 @@ try {
     exit 0
   }
 
-  # 8) write (never half-written: temp file first, then move)
+  # 7) write (never half-written: temp file first, then move)
   if (-not $Output) {
     if (-not (Test-Path -LiteralPath $backup)) {
       Copy-Item -LiteralPath $File -Destination $backup
