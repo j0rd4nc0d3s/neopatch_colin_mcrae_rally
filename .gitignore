@@ -1,0 +1,16 @@
+# Never commit game files or third-party downloads
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.iso
+*.bin
+*.cue
+
+# Files the tool creates next to a game
+*.original
+*.neopatches-tmp
+
+# Your own private notes / files
+private/

@@ -1,0 +1,117 @@
+# Colin McRae Rally (1998) - parches para PC moderno
+
+**Haz que Colin McRae Rally (PC, 1998) funcione bien en un Windows moderno: panorámico 1920x1080 y conducción más fluida a 50 Hz, con un doble clic.**
+
+Esta herramienta modifica el `Rally.exe` de **tu propia copia del juego**. No hace nada hasta que lo confirmas y siempre guarda una copia de tu fichero original.
+
+[Read in English](README.md)
+
+---
+
+## Paso 0 - Primero actualiza el juego a la versión 1.5 (europea)
+
+Esta herramienta solo funciona con **Colin McRae Rally actualizado con el parche oficial 1.5 europeo**. Instala el juego desde tu propia copia y, **antes** de usar esta herramienta, instala esa actualización oficial de la editora.
+
+No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y, si no es la versión correcta, te lo dice y no cambia nada. La versión americana tiene otro `Rally.exe` y no está soportada.
+
+## Qué necesitas
+
+- Un PC con Windows (7 o superior). No hay que instalar nada.
+- **Tu propia copia del juego**, instalada y actualizada a la **1.5 europea** (Paso 0).
+- **Un "wrapper" de compatibilidad DirectDraw/Direct3D**, como dgVoodoo2. No está incluido. En PCs modernos este juego antiguo suele necesitarlo para verse bien, sobre todo a 1920x1080.
+- Unos cinco minutos.
+
+## Paso a paso (sin conocimientos técnicos)
+
+1. **Descarga la herramienta.** En esta página pulsa el botón verde **Code** y luego **Download ZIP**.
+2. **Descomprímela.** Clic derecho sobre el `.zip` y **Extraer todo...** (no ejecutes nada desde dentro del zip; no funciona).
+3. **Ábrela.** En la carpeta descomprimida, doble clic en **`neopatches.bat`**.
+   - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
+4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
+   - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
+5. **Elige un perfil** (Enter para el recomendado, `full`) y escribe `Y` o `S` para confirmar.
+6. **Listo.** Arranca el juego como siempre.
+
+> Atajo: también puedes **arrastrar `Rally.exe` y soltarlo sobre `neopatches.bat`**.
+
+Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un error de *acceso denegado*, clic derecho sobre `neopatches.bat` y **Ejecutar como administrador**.
+
+## Perfiles
+
+| Perfil | Qué hace | Elígelo si... |
+|---|---|---|
+| `full` (recomendado) | Arreglo para Windows moderno + panorámico 1920x1080 + física a 50 Hz | quieres la mejor experiencia |
+| `widescreen` | Arreglo para Windows moderno + panorámico 1920x1080 | no quieres cambiar cómo se sienten los coches |
+| `physics` | Arreglo para Windows moderno + física a 50 Hz (imagen 4:3 original) | solo quieres una conducción más fluida |
+| `compat` | Solo el arreglo para Windows moderno | el juego no arranca y quieres el cambio mínimo |
+
+### Qué hace cada cambio
+
+- **Arreglo para Windows moderno.** Permite que el juego arranque en Windows 7 y posteriores: sustituye la comprobación de versión de Windows y el acceso directo al hardware VGA para la paleta, que el Windows moderno no permite.
+- **Panorámico 1920x1080.** Fuerza un modo de vídeo de 1920x1080, recoloca los menús y el marcador de carrera dentro de un área 4:3 anclada a los bordes de la pantalla, y amplía el campo de visión para que la imagen no salga estirada.
+- **Física a 50 Hz.** En un jugador el juego simula 50 pasos por segundo en vez de 25, y se siente mucho más fluido. La pantalla partida sigue a 25 Hz.
+
+## Conviene saber
+
+- **Deja activado el "suavizado de movimiento"** (*Motion Smoothness*) en las opciones del juego. Con esa opción se desarrolló y probó el cambio de 50 Hz; otras opciones pueden hacer que el juego marque el ritmo de otra forma.
+- En carrera el juego va a 50 FPS (sigue la física de 50 Hz). Tu monitor puede mostrar otra frecuencia, sobre todo con refresco variable (G-Sync/FreeSync); es normal.
+- **Repeticiones y fantasmas guardados a 25 Hz** pueden no reproducirse bien con los perfiles `full` o `physics`. Haz copia de tus partidas guardadas.
+- Algunos elementos de pantalla pueden no quedar perfectos en panorámico (por ejemplo los relojes analógicos de algunos coches, la cuenta atrás o la pantalla partida vertical). No se han revisado todos.
+- Con resoluciones de más de 2048 píxeles de ancho el juego puede fallar. Si quieres 4K, deja el juego en 1080p y que tu wrapper (por ejemplo dgVoodoo2) lo escale.
+
+## Deshacer
+
+La herramienta guarda tu fichero original al lado, añadiendo `.original` al final (`Rally.exe.original`). Para volver atrás:
+
+1. Abre la carpeta del juego y activa en el Explorador **Ver -> Mostrar -> Extensiones de nombre de archivo**.
+2. Borra (o renombra) el `Rally.exe` parcheado.
+3. Renombra `Rally.exe.original` a `Rally.exe`.
+
+Avanzado: `powershell -File neopatches.ps1 -Restore "C:\ruta\a\Rally.exe"`.
+
+## Problemas frecuentes
+
+| Qué ves | Qué significa / qué hacer |
+|---|---|
+| *"This file is not one of the versions this tool knows"* | Tu `Rally.exe` no es el europeo 1.5 (otro idioma, sin actualizar, o ya modificado). El mensaje lista las versiones admitidas. Haz el Paso 0 y vuelve a intentarlo. No se ha cambiado nada. |
+| *"Access denied"* / *"UnauthorizedAccess"* | Ejecuta `neopatches.bat` como administrador (arriba). |
+| La ventana negra se cierra al instante | Abre `neopatches.bat` desde la carpeta descomprimida, no desde dentro del zip. |
+| El juego no arranca tras parchear | Restaura el original (ver **Deshacer**) y prueba el perfil `compat`. Comprueba que tu wrapper (dgVoodoo2 o similar) está instalado y funciona. |
+| Un antivirus protesta por el juego parcheado | Un `.exe` parcheado puede parecer raro a un antivirus. La herramienta es texto que puedes leer; si dudas, no la uses. |
+
+## Qué hace y qué no hace esta herramienta
+
+- **Solo cambia los bytes indicados** en los ficheros de texto de `games/colin-mcrae-rally-1998/patches`. No descarga nada ni envía nada a ningún sitio.
+- **No contiene ficheros del juego.** Necesitas tu propia copia.
+- **No quita protecciones ni comprobaciones de disco.** Lo que haga el juego en ese aspecto se queda exactamente como está.
+- Comprueba el **SHA-256** de tu fichero antes de empezar (no parchea la versión equivocada) y verifica el resultado antes de escribirlo.
+
+## Probado en
+
+Desarrollado y probado en un PC:
+
+- Placa base: ROG STRIX B650-E-I
+- CPU: AMD Ryzen 5 9600X
+- RAM: 32 GB DDR5, CL30
+- GPU: NVIDIA RTX 5070 Ti
+
+Puede comportarse de otra forma en otro hardware. Se agradecen los informes; indica tu versión de Windows, tu tarjeta gráfica y el perfil usado.
+
+## Úsalo bajo tu responsabilidad
+
+Es un proyecto aficionado no oficial, sin relación con la desarrolladora ni la editora del juego. Modificar un programa puede romperlo. La herramienta guarda una copia, pero eres responsable de tus ficheros; haz también copia de tus partidas guardadas. Se ofrece "tal cual", sin garantía de ningún tipo.
+
+<details>
+<summary>Detalles técnicos</summary>
+
+| | |
+|---|---|
+| `Rally.exe` admitido | Europeo 1.5, 1.114.190 bytes, SHA-256 `0eb6ea9652219b9a35c0a6134bf0cdf316dce21215b724cdfc10ba85eb95982a` |
+| También admitido | la misma versión con un parche conocido de compatibilidad con Windows ya aplicado, SHA-256 `c2f1da895e5ef7552db67eb469b73488c8b61e7865bc25d59d83550b244fa042` (lo que hiciera ese parche se queda como estaba) |
+| Resultado de `full` desde el primero | SHA-256 `a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8` |
+| Ficheros de parche | `games/colin-mcrae-rally-1998/patches/*.patch` (cada línea: `desplazamiento en hex,bytes nuevos en hex`) |
+| Perfiles | `games/colin-mcrae-rally-1998/profiles/*.txt` |
+
+Con el cambio de 50 Hz, el paso de tiempo fijo que usa el juego con el suavizado de movimiento es de 20 ms en lugar de 40 ms. `python3 tools/verify-profiles.py colin-mcrae-rally-1998 stock=<Rally.exe> modern=<otro.exe>` vuelve a comprobar el resultado de cada perfil.
+
+</details>

@@ -1,0 +1,15 @@
+# neopatches patch file. Lines are: <file offset in hex>,<new bytes in hex>
+# Only the bytes that change are stored; no game code is included.
+title = 50 Hz physics (single player)
+description = Runs the physics at 50 steps per second instead of 25 in single player, including the fixed-step timing used when Motion Smoothing is on. Split screen stays at 25 Hz.
+
+372FD,eb
+43E44,e937210a0090
+43E73,e928210a00
+43E81,e93a210a00
+E5F80,c1e904c1ea04833df01a55
+E5F8D,7504d1e9d1eae9b2def5ff
+E5FA0,8bf2c1ee04833df01a55
+E5FAC,7502d1eee9c3def5ff
+E5FC0,f7e2c1ea04833df01a55
+E5FCC,7502d1eae9b1def5ff

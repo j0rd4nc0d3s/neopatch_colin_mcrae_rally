@@ -1,0 +1,7 @@
+# neopatches patch file. Lines are: <file offset in hex>,<new bytes in hex>
+# Only the bytes that change are stored; no game code is included.
+title = Windows compatibility fixes
+description = Lets the game start on Windows 7 and newer: replaces the Windows version check and the direct VGA palette hardware access that modern Windows does not allow. Does not touch the disc check.
+
+9DCC9,9090909090909090909090909090909090
+AE593,53565790905f5e5b5dc204009090909090909090909090909090909090909090

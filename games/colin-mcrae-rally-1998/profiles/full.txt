@@ -1,0 +1,6 @@
+# neopatches profile
+title = Recommended: modern Windows fix + 1920x1080 widescreen + 50 Hz physics
+order = 1
+patches = compat, widescreen-1080p, physics-50hz
+result = stock | a91d175eb583194fc062a2177d75f3751b8c7248be102da4ca813a3d4ef43bf8
+result = modern | a9faadabd638cad43cabe421695b0c5c3e218633388dc9e0fc522208f2dfc7e3

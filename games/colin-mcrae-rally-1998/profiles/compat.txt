@@ -1,0 +1,6 @@
+# neopatches profile
+title = Only the modern Windows fix (nothing else changes)
+order = 4
+patches = compat
+result = stock | f913d3a44bc3ec2c8826c6baded9780184d54a61cbd99a89172307f5f69cbeb9
+result = modern | 8b61a8312af659f0362510288836107024b17d9b367ca90aeb0f77fc8649bb67
