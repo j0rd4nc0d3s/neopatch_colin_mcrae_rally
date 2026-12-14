@@ -14,7 +14,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent  # the colin_mcrae_rally folder
+ROOT = Path(__file__).resolve().parent.parent  # the repository root
 
 
 def read_info(path):

@@ -25,11 +25,11 @@ No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y
 
 1. **Descarga este repositorio.** En la página del repositorio pulsa el botón verde **Code** y luego **Download ZIP**.
 2. **Descomprímelo.** Clic derecho sobre el `.zip` y **Extraer todo...** (no ejecutes nada desde dentro del zip; no funciona).
-3. **Abre la herramienta.** En la carpeta descomprimida entra en `games`, luego en `colin_mcrae_rally`, y haz doble clic en **`neopatches.bat`**.
+3. **Abre la herramienta.** En la carpeta descomprimida, haz doble clic en **`neopatches.bat`**.
    - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
 4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
    - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a las preguntas extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí) , **No-CD** (el juego deja de pedir el disco; por defecto no) y **Mayor distancia de dibujado** (la pista y el paisaje se dibujan al doble de distancia; por defecto no). Escribe `Y` o `S` para confirmar.
+5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a las preguntas extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí) , **No-CD** (el juego deja de pedir el disco; por defecto no) y **Mayor distancia de dibujado** (la pista y el paisaje se dibujan 2,5 veces más lejos; por defecto no). Escribe `Y` o `S` para confirmar.
 6. **Listo.** Arranca el juego como siempre.
 
 > Atajo: también puedes **arrastrar `Rally.exe` y soltarlo sobre `neopatches.bat`**.
@@ -49,7 +49,7 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 - **Arreglo para Windows moderno.** Permite que el juego arranque en Windows 7 y posteriores: sustituye la comprobación de versión de Windows y el acceso directo al hardware VGA para la paleta, que el Windows moderno no permite.
 - **Panorámico 1920x1080.** Fuerza un modo de vídeo de 1920x1080, recoloca los menús y el marcador de carrera dentro de un área 4:3 anclada a los bordes de la pantalla, y amplía el campo de visión para que la imagen no salga estirada.
 - **Física a 50 Hz (experimental, opcional).** En un jugador el juego simula 50 pasos por segundo en vez de 25, y se siente mucho más fluido. La pantalla partida sigue a 25 Hz.
-- **Mayor distancia de dibujado (opcional, desactivada por defecto).** Justo después de cargar cada etapa, el plano lejano del juego y sus dos valores de distancia de objetos se multiplican por 2, así que la pista y el paisaje se dibujan más lejos. No está probado en todas las configuraciones gráficas y puede hacer que la imagen parpadee a lo lejos; si pasa, responde que no o usa un factor menor (mira el comentario de `patches/draw-distance.patch`).
+- **Mayor distancia de dibujado (opcional, desactivada por defecto).** Justo después de cargar cada etapa, el plano lejano del juego y sus dos valores de distancia de objetos se multiplican por 2,5, así que la pista y el paisaje se dibujan más lejos. No está probado en todas las configuraciones gráficas y puede hacer que la imagen parpadee a lo lejos; si pasa, responde que no o usa un factor menor (mira el comentario de `patches/draw-distance.patch`).
 
 ## Conviene saber
 

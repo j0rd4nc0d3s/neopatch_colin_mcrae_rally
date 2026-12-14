@@ -1,7 +1,0 @@
-# neopatches patch file. Lines are: <file offset in hex>,<new bytes in hex>
-# Only the bytes that change are stored; no game code is included.
-title = Longer draw distance (2x)
-description = Makes the game draw the track and the scenery twice as far: every stage's far plane and its two object-distance values are multiplied right after the stage data is loaded. Nothing else changes. To use another factor, change the 4 bytes after the "ba" in the second line (the factor in 16.16 fixed point: 00 80 01 00 is 1.5, 00 00 02 00 is 2.0, 00 00 03 00 is 3.0; the game's own value is 00 00 01 00; this file uses 2.0).
-
-809A7,e92956060090
-E5FD5,b938684f008b01ba00000200f7ea0facd010890183c10481f944684f0072e68b0d38684f00e9aea9f9ff
