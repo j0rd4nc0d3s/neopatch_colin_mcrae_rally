@@ -17,3 +17,6 @@
 
 # Your own private notes / files
 private/
+
+# Release zips built by scripts/build-release.sh
+dist/
