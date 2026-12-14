@@ -1,0 +1,5 @@
+title = Longer draw distance (2x)
+order = 3
+default = no
+question = Do you want the track and the scenery to be drawn twice as far as in the original game? It can make the picture flicker in the distance on some PCs; answer no to keep the original distance.
+patch = draw-distance
