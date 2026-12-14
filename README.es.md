@@ -49,7 +49,7 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 - **Arreglo para Windows moderno.** Permite que el juego arranque en Windows 7 y posteriores: sustituye la comprobación de versión de Windows y el acceso directo al hardware VGA para la paleta, que el Windows moderno no permite.
 - **Panorámico 1920x1080.** Fuerza un modo de vídeo de 1920x1080, recoloca los menús y el marcador de carrera dentro de un área 4:3 anclada a los bordes de la pantalla, y amplía el campo de visión para que la imagen no salga estirada.
 - **Física a 50 Hz (experimental, opcional).** En un jugador el juego simula 50 pasos por segundo en vez de 25, y se siente mucho más fluido. La pantalla partida sigue a 25 Hz.
-- **Mayor distancia de dibujado (opcional, desactivada por defecto).** Justo después de cargar cada etapa, el plano lejano del juego y sus dos valores de distancia de objetos se multiplican por 2, así que la pista y el paisaje se dibujan más lejos. No está probado en todas las configuraciones gráficas y puede hacer que la imagen parpadee a lo lejos; si pasa, responde que no o usa un factor menor (mira el comentario de `patches/draw-distance.patch`).
+- **Mayor distancia de dibujado (opcional, desactivada por defecto).** Justo después de cargar cada etapa, el plano lejano del juego, sus dos valores de distancia de objetos y las cinco distancias a las que se activa el escenario (de 50 a 250 m en el original) se multiplican por 2, así que la pista y el paisaje se dibujan más lejos. No está probado en todas las configuraciones gráficas y puede hacer que la imagen parpadee a lo lejos; si pasa, responde que no o usa un factor menor (mira el comentario de `patches/draw-distance.patch`).
 
 ## Conviene saber
 

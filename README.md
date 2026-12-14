@@ -49,7 +49,7 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 - **Modern Windows fix.** Lets the game start on Windows 7 and newer: it replaces the Windows version check and the direct VGA palette hardware access that modern Windows does not allow.
 - **1920x1080 widescreen.** Forces a 1920x1080 video mode, re-lays out the menus and the race display inside a 4:3 area anchored to the screen edges, and widens the field of view so the picture is not stretched.
 - **50 Hz physics (experimental, optional).** In single player the game simulates 50 steps per second instead of 25, which feels much smoother. Split screen stays at 25 Hz.
-- **Longer draw distance (optional, off by default).** Right after each stage is loaded, the game's far plane and its two object-distance values are multiplied by 2, so the track and the scenery are drawn farther away. It is not tested on every graphics setup and can make the picture flicker in the distance; if it does, answer no or use a smaller factor (see the comment in `patches/draw-distance.patch`).
+- **Longer draw distance (optional, off by default).** Right after each stage is loaded, the game's far plane, its two object-distance values and the five distances at which scenery switches on (50 to 250 m in the original) are multiplied by 2, so the track and the scenery are drawn farther away. It is not tested on every graphics setup and can make the picture flicker in the distance; if it does, answer no or use a smaller factor (see the comment in `patches/draw-distance.patch`).
 
 ## Good to know
 
