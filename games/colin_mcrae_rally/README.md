@@ -29,7 +29,7 @@ You do not have to guess whether it worked: this tool checks your `Rally.exe` an
    - If Windows says *"Windows protected your PC"*: click **More info**, then **Run anyway**. The tool is just text files; you can open `neopatches.bat` and `neopatches.ps1` with Notepad and read exactly what they do.
 4. **Pick your game file.** A window opens: choose the `Rally.exe` inside the game's install folder.
    - Easy way to find it: right-click the game's shortcut (desktop or Start menu) and choose **Open file location**. Typical places are `C:\Program Files (x86)\Codemasters\Colin McRae Rally` or `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Choose a profile** (press Enter for the recommended one, `full`) then answer the extra questions: **dgVoodoo2 configuration** (copies `dgVoodoo.conf` next to the game; default yes) **No-CD** (the game stops asking for the disc; default no) and **Longer draw distance** (the track and the scenery are drawn 1.5 times farther; default no). Type `Y` to confirm.
+5. **Choose a profile** (press Enter for the recommended one, `full`) then answer the extra questions: **dgVoodoo2 configuration** (copies `dgVoodoo.conf` next to the game; default yes) **No-CD** (the game stops asking for the disc; default no) and **Longer draw distance** (the track and the scenery are drawn twice as far; default no). Type `Y` to confirm.
 6. **Done.** Start the game as usual.
 
 > Shortcut: you can also **drag `Rally.exe` and drop it onto `neopatches.bat`**.
@@ -49,7 +49,7 @@ If the game is in `C:\Program Files` or `C:\Program Files (x86)` and you get an 
 - **Modern Windows fix.** Lets the game start on Windows 7 and newer: it replaces the Windows version check and the direct VGA palette hardware access that modern Windows does not allow.
 - **1920x1080 widescreen.** Forces a 1920x1080 video mode, re-lays out the menus and the race display inside a 4:3 area anchored to the screen edges, and widens the field of view so the picture is not stretched.
 - **50 Hz physics (experimental, optional).** In single player the game simulates 50 steps per second instead of 25, which feels much smoother. Split screen stays at 25 Hz.
-- **Longer draw distance (optional, off by default).** Right after each stage is loaded, the game's far plane and its two object-distance values are multiplied by 1.5, so the track and the scenery are drawn farther away. It is not tested on every graphics setup and can make the picture flicker in the distance; if it does, answer no or use a smaller factor (see the comment in `patches/draw-distance.patch`).
+- **Longer draw distance (optional, off by default).** Right after each stage is loaded, the game's far plane and its two object-distance values are multiplied by 2, so the track and the scenery are drawn farther away. It is not tested on every graphics setup and can make the picture flicker in the distance; if it does, answer no or use a smaller factor (see the comment in `patches/draw-distance.patch`).
 
 ## Good to know
 
