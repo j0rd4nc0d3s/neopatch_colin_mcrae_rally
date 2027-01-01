@@ -23,18 +23,28 @@ No tienes que adivinar si salió bien: la herramienta comprueba tu `Rally.exe` y
 
 ## Paso a paso (sin conocimientos técnicos)
 
-1. **Descarga este repositorio.** En la página del repositorio pulsa el botón verde **Code** y luego **Download ZIP**.
+1. **Descarga el parcheador** desde la [última versión](https://github.com/j0rd4nc0d3s/neopatch_colin_mcrae_rally/releases/latest). En **Assets**, elige `neopatch_colin_mcrae_rally-v1.1.0.zip`.
 2. **Descomprímelo.** Clic derecho sobre el `.zip` y **Extraer todo...** (no ejecutes nada desde dentro del zip; no funciona).
 3. **Abre la herramienta.** En la carpeta descomprimida, haz doble clic en **`neopatches.bat`**.
    - Si Windows dice *"Windows protegió su PC"*: pulsa **Más información** y luego **Ejecutar de todas formas**. La herramienta son solo ficheros de texto; puedes abrir `neopatches.bat` y `neopatches.ps1` con el Bloc de notas y ver exactamente qué hacen.
 4. **Elige el fichero del juego.** Se abre una ventana: selecciona el `Rally.exe` de la carpeta donde está instalado el juego.
    - Forma fácil de encontrarlo: clic derecho en el acceso directo del juego (escritorio o menú Inicio) y **Abrir ubicación del archivo**. Sitios habituales: `C:\Program Files (x86)\Codemasters\Colin McRae Rally` o `C:\Program Files\Codemasters\Colin McRae Rally`.
-5. **Elige un perfil** (Enter para el recomendado, `full`) y responde a las preguntas extra: **configuración de dgVoodoo2** (copia `dgVoodoo.conf` junto al juego; por defecto sí) , **No-CD** (el juego deja de pedir el disco; por defecto no) y **Mayor distancia de dibujado** (la pista y el paisaje se dibujan al doble de distancia; por defecto no). Escribe `Y` o `S` para confirmar.
+5. **Elige un perfil** (Enter para `full`) y confirma con `Y` o `S`. La configuración de dgVoodoo2 está activada por defecto. No-CD, la distancia de dibujado doble y las tres opciones de la tabla son independientes y vienen desactivadas.
 6. **Listo.** Arranca el juego como siempre.
 
 > Atajo: también puedes **arrastrar `Rally.exe` y soltarlo sobre `neopatches.bat`**.
 
 Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un error de *acceso denegado*, clic derecho sobre `neopatches.bat` y **Ejecutar como administrador**.
+
+## Novedades de la versión 1.1.0
+
+| Opción del instalador | Qué cambia |
+|---|---|
+| Xbox D-pad navigation (`xbox-menu`) | Usa la cruceta para navegar por los menús y evita que los gatillos muevan el cursor. Requiere Xidi e instala `Xidi.ini`. |
+| Slightly stronger force feedback (`rumble`) | Aumenta la ganancia de vibración un 3,1 % sin superar el máximo de DirectInput. También afecta a volantes. |
+| Classic speedometer up to 300 (`hud300`) | Amplía la rueda de velocidad de coches como el Lancia, el RS200 y el Audi. Compone las marcas de 210 a 300 con las cifras y los colores de tu juego. |
+
+Si ya habías aplicado parches, guarda una copia de tu configuración y recupera el `Rally.exe` original de la versión 1.5 europea antes de elegir de nuevo el perfil y las opciones.
 
 ## Perfiles
 
@@ -49,6 +59,7 @@ Si el juego está en `C:\Program Files` o `C:\Program Files (x86)` y sale un err
 - **Arreglo para Windows moderno.** Permite que el juego arranque en Windows 7 y posteriores: sustituye la comprobación de versión de Windows y el acceso directo al hardware VGA para la paleta, que el Windows moderno no permite.
 - **Panorámico 1920x1080.** Fuerza un modo de vídeo de 1920x1080, recoloca los menús y el marcador de carrera dentro de un área 4:3 anclada a los bordes de la pantalla, y amplía el campo de visión para que la imagen no salga estirada.
 - **Física a 50 Hz (experimental, opcional).** En un jugador el juego simula 50 pasos por segundo en vez de 25, y se siente mucho más fluido. La pantalla partida sigue a 25 Hz.
+- **Velocímetro clásico hasta 300** (`hud300`, experimental). En los coches con velocímetro de rueda, el juego genera las cifras del 210 al 300 en pasos de diez. Conserva las unidades y la escala originales. No modifica el HUD digital, el cuentarrevoluciones ni la velocidad del coche.
 - **Mayor distancia de dibujado (opcional, desactivada por defecto).** Justo después de cargar cada etapa, el plano lejano del juego, sus dos valores de distancia de objetos y las cinco distancias de visión entre las que el juego elige cuando una etapa cambia su nivel de distancia (de 50 a 250 m en el original) se multiplican por 2, así que la pista y el paisaje se dibujan más lejos. No está probado en todas las configuraciones gráficas y puede hacer que la imagen parpadee a lo lejos; si pasa, responde que no o usa un factor menor (mira el comentario de `patches/draw-distance.patch`).
 
 ## Conviene saber
@@ -67,13 +78,21 @@ Además de los parches, este repositorio incluye la **configuración personal de
 | [`dgvoodoo/dgVoodoo.conf`](dgvoodoo/dgVoodoo.conf) | dgVoodoo2 **2.87.6** | Hace que el juego se vea bien y renderice hasta 4K |
 | [`xidi/Xidi.ini`](xidi/Xidi.ini) | Xidi **v5.0.0** | Jugar con mando de Xbox (Xbox Series X) |
 
-> **Importante: es mi configuración personal y puede que no funcione correctamente en tu ordenador.** Se publica solo como referencia. El resultado depende de tu hardware (tarjeta gráfica y CPU), de tu monitor (resolución y frecuencia de refresco) y de tu mando. Los ficheros se publican exactamente como yo los uso, sin editar, y son la misma configuración del PC descrito en [Probado en](#probado-en).
+> La configuración de referencia puede variar según el equipo y el mando. La cruceta se ha probado en Colin McRae Rally con un mando Xbox.
 
 dgVoodoo2 y Xidi **no están incluidos**. Descárgalos de sus propias páginas, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2) y [Xidi](https://github.com/samuelgr/Xidi); tienen sus propias licencias. Aplícalo **después** de parchear el juego con la herramienta de arriba (el perfil `full` da la imagen a 1920x1080 que dgVoodoo2 escala después).
 
 **Gráficos (dgVoodoo2):** siguiendo las instrucciones del propio dgVoodoo2 para juegos DirectDraw, copia sus `DDraw.dll` y `D3DImm.dll` de 32 bits (x86) junto a `Rally.exe`, y copia también `dgVoodoo.conf` ahí (el parcheador puede hacerlo por ti si respondes que sí a su pregunta de dgVoodoo2; si ya existía uno, se guarda como `dgVoodoo.conf.original`). Esta configuración dibuja con DirectX 12, a pantalla completa y manteniendo la proporción; renderiza a **3840 x 2160** con antialiasing 8x y filtrado 16x, con sincronización vertical activada, con **límite de 60 FPS** (`FPSLimit = 60`; el juego va bien a 60 siempre que el *suavizado de movimiento* esté desactivado en sus opciones) y con la marca de agua de dgVoodoo2 desactivada. En un PC menos potente, baja `Resolution` (por ejemplo `h:1920, v:1080`) y `Antialiasing` (por ejemplo `4x`) en la sección `[DirectX]`.
 
-**Mando de Xbox (Xidi):** copia el `dinput.dll` de 32 bits de Xidi junto a `Rally.exe` (el juego usa el DirectInput antiguo, que Xidi sustituye) y pon `Xidi.ini` en la misma carpeta. En cristiano, esta configuración usa la distribución *StandardGamepad* de Xidi con un mapeador personalizado: los dos gatillos van al eje Y en sentidos opuestos (así el juego ve un único eje de pedales), el movimiento vertical del stick izquierdo se ignora, su movimiento horizontal conserva el mapeo por defecto de la plantilla, y la vibración se asigna solo al motor derecho. Después, asigna dirección y pedales a esos ejes en las opciones de mando del juego.
+**Mando de Xbox (Xidi)**
+
+Activa **Xbox D-pad navigation** (`xbox-menu`) al parchear el juego. La opción instala [`Xidi.ini`](xidi/Xidi.ini) y filtra las órdenes verticales del eje Y en los menús, también para otros mandos y volantes. Si solo copias el INI, los gatillos aún pueden mover el cursor.
+
+Si ya tienes Xidi funcionando, conserva tus DLL. Para una instalación nueva con Xidi v5.0.0, copia `winmm.dll`, `dinput.dll` y `Xidi.32.dll` de `Win32` junto a `Rally.exe`. El juego consulta WinMM para los ejes y botones y DirectInput para la vibración. Evita sobrescribir DLL de otras herramientas.
+
+- La cruceta envía las flechas del teclado incluso durante la carrera.
+- En las opciones del juego, asigna la dirección al stick izquierdo (eje X), el acelerador a RT y el freno a LT. Los gatillos comparten el eje Y en sentidos opuestos. El movimiento vertical del stick izquierdo se ignora y la vibración usa solo el motor derecho.
+La opción independiente `rumble` aumenta la ganancia de los efectos de DirectInput un 3,1 % sin superar el máximo original. También afecta a volantes. No cambia el motor ni la duración de los efectos.
 
 ## Deshacer
 
@@ -82,6 +101,7 @@ La herramienta guarda tu fichero original al lado, añadiendo `.original` al fin
 1. Abre la carpeta del juego y activa en el Explorador **Ver -> Mostrar -> Extensiones de nombre de archivo**.
 2. Borra (o renombra) el `Rally.exe` parcheado.
 3. Renombra `Rally.exe.original` a `Rally.exe`.
+4. Si activaste `xbox-menu`, restaura también `Xidi.ini.original` como `Xidi.ini` o retira el INI si antes no existía.
 
 Avanzado: `powershell -File neopatches.ps1 -Restore "C:\ruta\a\Rally.exe"`.
 
@@ -100,7 +120,7 @@ Avanzado: `powershell -File neopatches.ps1 -Restore "C:\ruta\a\Rally.exe"`.
 - **Solo cambia los bytes indicados** en los ficheros de texto de la carpeta `patches`. No descarga nada ni envía nada a ningún sitio.
 - **No contiene ficheros del juego.** Necesitas tu propia copia.
 - **No quita protecciones ni comprobaciones de disco, salvo que lo pidas.** La pregunta opcional **No-CD** (por defecto: no) hace que el juego deje de pedir su disco, para PCs sin lector de CD. No instala los archivos del juego: ya deben estar en tu disco duro, de tu propia copia del juego.
-- Comprueba el **SHA-256** de tu fichero antes de empezar (no parchea la versión equivocada) y verifica el resultado antes de escribirlo.
+- Comprueba el **SHA-256** de tu fichero antes de empezar (no parchea la versión equivocada) y verifica el resultado del perfil cuando no se aplican parches opcionales al ejecutable.
 
 ## Probado en
 

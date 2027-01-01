@@ -1,0 +1,14 @@
+title = Xbox menu navigation
+description = Ignore joystick Up/Down in menus before merging keyboard arrows. Keep pedal input in races.
+
+# Front end: load the pressed mask, AND AL,F3, push EAX and jump to
+# the existing keyboard merge call at 4C229F. Leave the keyboard path intact.
+C2290,8B400824F350EB079090909090
+
+# In-game menu helpers: mask the incoming controller bits before storing
+# them. Move PUSH VK_ESCAPE after the store and test AH directly to make room.
+# The shared joystick polling and analog pedal values remain unchanged.
+30A4B,24F3
+30A52,6A1BFFD684E49090
+3BAAB,24F3
+3BAB2,6A1BFFD684E49090
