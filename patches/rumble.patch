@@ -1,0 +1,16 @@
+title = Slightly stronger force feedback
+description = Scale DirectInput gain updates by 33/32, capped at 10000. No changes to effect timing, direction or spring coefficients.
+
+# Use alignment padding after three returns. The extra CALL puts the
+# second argument (dwGain) at ESP+0C. Only EAX and flags are clobbered.
+# IMUL EAX,[ESP+0C],33 / SHR EAX,5 / JMP 4ABC82
+ABC33,6B44240C21C1E805EB45
+# CMP EAX,10000 / JBE 4ABCB1 / MOV EAX,10000 / JMP 4ABCB1
+ABC82,3D102700007628B810270000EB21
+# Write the scaled argument, replay the displaced device load and return.
+ABCB1,8944240CA1A895BB00C3
+
+# SetParameters paths for gain, gain + direction, and gain + sample period.
+ABD30,E8FEFEFFFF
+ABED0,E85EFDFFFF
+ABF50,E8DEFCFFFF

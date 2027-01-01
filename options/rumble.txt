@@ -1,0 +1,5 @@
+title = Slightly stronger force feedback (+3.1%)
+order = 5
+default = no
+question = Increase DirectInput effect gain by about 3 percent? This also affects force-feedback wheels. Leave off for the original strength.
+patch = rumble

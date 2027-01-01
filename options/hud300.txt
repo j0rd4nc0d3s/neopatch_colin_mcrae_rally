@@ -1,0 +1,5 @@
+title = Classic speedometer up to 300 (experimental)
+order = 6
+default = no
+question = Extend the classic rolling speedometer from 200 to 300? This keeps the original units and leaves the digital HUD unchanged.
+patch = hud300

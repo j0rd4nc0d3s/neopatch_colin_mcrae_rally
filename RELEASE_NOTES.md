@@ -8,7 +8,15 @@ Patcher for the **European 1.5** `Rally.exe` of Colin McRae Rally: modern Window
 - **dgVoodoo2 must be set up in the game.** On modern PCs the game needs this DirectDraw/Direct3D wrapper to display correctly. It is **not included**: download it from <https://github.com/dege-diosg/dgVoodoo2/releases> (official site: <https://dege.freeweb.hu/dgVoodoo2/>). This package also shares my `dgVoodoo.conf` (in `dgvoodoo/`).
 - **Optional, Xbox Series X controller with force feedback:** this uses Xidi, which is **not included**: <https://github.com/samuelgr/Xidi>. This package also shares my `Xidi.ini` (in `xidi/`).
 
-The shared `dgVoodoo.conf` and `Xidi.ini` are my personal configuration, published as is and without instructions; they may not suit your PC.
+## New in 1.1.0
+
+All three options are off by default.
+
+The optional `xbox-menu` patch installs the Xidi profile and filters vertical joystick input in menus so the triggers can stay on the pedal axis. The D-pad sends arrow keys even during races. See `README.md` for setup.
+
+The optional `rumble` patch raises DirectInput effect gain by 3.1% up to the original maximum. It also affects wheels.
+
+The experimental `hud300` option extends the classic rolling speedometer to 300 using digits and colours from the game. It leaves the digital HUD and car physics unchanged.
 
 ## What is in the zip
 
@@ -32,7 +40,15 @@ Parcheador para el `Rally.exe` **europeo 1.5** de Colin McRae Rally: arreglo par
 - **Hace falta tener dgVoodoo2 configurado en el juego.** En PCs modernos el juego necesita este wrapper DirectDraw/Direct3D para verse bien. **No está incluido**: descárgalo de <https://github.com/dege-diosg/dgVoodoo2/releases> (web oficial: <https://dege.freeweb.hu/dgVoodoo2/>). Este paquete comparte además mi `dgVoodoo.conf` (en `dgvoodoo/`).
 - **Opcional, mando de Xbox Series X con force feedback:** usa Xidi, que **no está incluido**: <https://github.com/samuelgr/Xidi>. Este paquete comparte además mi `Xidi.ini` (en `xidi/`).
 
-El `dgVoodoo.conf` y el `Xidi.ini` compartidos son mi configuración personal, publicada tal cual y sin instrucciones; pueden no ser adecuados para tu PC.
+## Novedades de la versión 1.1.0
+
+Las tres opciones están desactivadas por defecto.
+
+El parche opcional `xbox-menu` instala el perfil de Xidi y filtra el movimiento vertical del mando en los menús para mantener los gatillos en el eje de pedales. La cruceta envía flechas también en carrera. Consulta `README.es.md` para instalarlo.
+
+El parche opcional `rumble` sube la ganancia de los efectos de DirectInput un 3,1 % sin superar el máximo original. También afecta a volantes.
+
+La opción experimental `hud300` amplía el velocímetro de rueda clásico hasta 300 con las cifras y los colores del juego. Mantiene intactos el HUD digital y la física del coche.
 
 ## Qué contiene el zip
 

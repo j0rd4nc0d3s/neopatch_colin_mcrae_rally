@@ -1,0 +1,6 @@
+title = Xbox D-pad navigation (requires Xidi)
+order = 4
+default = no
+question = Use the Xbox D-pad instead of the vertical joystick axis in menus? Requires Xidi. This replaces Xidi.ini with the included Xbox profile and affects all controllers.
+patch = xbox-menu
+copy = xidi\Xidi.ini > Xidi.ini
